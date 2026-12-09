@@ -45,5 +45,7 @@
     "feat-move-anchor-title": "参考线模式 — 锚定对象",
     "feat-move-anchor-desc": "参考线模式的进阶用法：指定一个锚定对象，点击方向后该对象的对应边会自动贴到最近的参考线上。适合以大图为锚点对齐排版，整体更协调、视觉更抓重心。",
     "feat-resize-preserve-text-title": "缩放并保持文本大小",
-    "feat-resize-preserve-text-desc": "缩放面板以适应版面布局，文本大小保持不变——支持参考线、百分比和指定宽高三种方式。"
+    "feat-resize-preserve-text-desc": "缩放面板以适应版面布局，文本大小保持不变——支持参考线、百分比和指定宽高三种方式。",
+    "feat-abc-label-title": "ABC 子图标号",
+    "feat-abc-label-desc": "一键为所有子图自动生成标号（A、B、C……）——每个子图建一个 group，选好格式，点击即可全部生成。改投期刊也不怕，旧标号一键替换或删除，换个格式重新生成就行。"
 }
