@@ -126,6 +126,10 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
         enPlaceholders[el.getAttribute('data-i18n-placeholder')] = el.getAttribute('placeholder') || '';
     });
+    var enTips = {};
+    document.querySelectorAll('[data-i18n-tip]').forEach(function (el) {
+        enTips[el.getAttribute('data-i18n-tip')] = el.getAttribute('data-tip') || '';
+    });
 
     function applyLang(lang) {
         currentLang = lang;
@@ -158,6 +162,14 @@
                 el.setAttribute('placeholder', zhData[key]);
             } else if (lang === 'en' && enPlaceholders[key]) {
                 el.setAttribute('placeholder', enPlaceholders[key]);
+            }
+        });
+        document.querySelectorAll('[data-i18n-tip]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n-tip');
+            if (lang === 'zh' && zhData && zhData[key]) {
+                el.setAttribute('data-tip', zhData[key]);
+            } else if (lang === 'en' && enTips[key]) {
+                el.setAttribute('data-tip', enTips[key]);
             }
         });
 
