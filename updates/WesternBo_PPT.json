@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.0.8",
+    "latestVersion": "1.2.1",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Added more unit options like bp, kbp, and kb. Updated the icon of Border button. Updated UI and tranlation."
+    "releaseNotes": "Added 7-day trial. Added Dot Blot, Splice Marker, Cover Rect, Selection Pane, and Inversion features. Clone Number and left/right label sections now support prefix and suffix. Added indent option for Add Text section and table mode in Adv Line Marker section. UI improvements and minor bug fixes."
 }

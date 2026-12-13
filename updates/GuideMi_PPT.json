@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.0.8",
+    "latestVersion": "1.2.1",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Added more snap guide function buttons. Optimized the Clear on Selection function. Updated the icon of Border button. Updated UI and tranlation."
+    "releaseNotes": "Added 7-day trial. Added Selection Pane feature. UI improvements and minor bug fixes."
 }
