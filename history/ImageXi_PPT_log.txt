@@ -1,1 +1,1 @@
-v1.0.0 10/25/2026 The first version of ImageXi_PPT.
+v1.0.0 12/13/2026 The first version of ImageXi_PPT.
