@@ -7,3 +7,4 @@ v1.0.6 10/26/2026 Use standard math minus sign (U+2212) instead of keyboard hyph
 v1.0.7 11/01/2026 Added indent for the Adv Line Marker section. Updated UI.
 v1.0.8 11/12/2026 Added more unit options like bp, kbp, and kb. Updated the icon of Border button. Updated UI and tranlation.
 v1.2.1 12/12/2026 Added 7-day trial. Added Dot Blot, Splice Marker, Cover Rect, Selection Pane, and Inversion features. Clone Number and left/right label sections now support prefix and suffix. Added indent option for Add Text section and table mode in Adv Line Marker section. UI improvements and minor bug fixes.
+v1.2.2 12/14/2026 Updated the 7-days trial. Updated our Privacy Policy.

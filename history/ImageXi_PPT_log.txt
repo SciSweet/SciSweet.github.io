@@ -1,1 +1,2 @@
 v1.0.0 12/13/2026 The first version of ImageXi_PPT.
+v1.0.2 12/14/2026 Fix a bug in the duplicated image check funciton. Added another mode for the Resize Object section. Updated the 7-days trial. Updated our Privacy Policy.

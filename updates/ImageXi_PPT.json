@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.0.0",
+    "latestVersion": "1.0.2",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "The first version of ImageXi_PPT."
+    "releaseNotes": "Fix a bug in the duplicated image check funciton. Added another mode for the Resize Object section. Updated the 7-day trial. Updated our Privacy Policy."
 }

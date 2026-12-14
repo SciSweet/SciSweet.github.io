@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.2.1",
+    "latestVersion": "1.2.2",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Added 7-day trial. Added Dot Blot, Splice Marker, Cover Rect, Selection Pane, and Inversion features. Clone Number and left/right label sections now support prefix and suffix. Added indent option for Add Text section and table mode in Adv Line Marker section. UI improvements and minor bug fixes."
+    "releaseNotes": "Updated the 7-day trial. Updated our Privacy Policy."
 }
