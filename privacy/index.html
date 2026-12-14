@@ -213,7 +213,7 @@
 
     <div class="legal-doc">
         <div class="legal-card">
-            <p class="legal-updated">Last updated: April 2026</p>
+            <p class="legal-updated">Last updated: December 2026</p>
             <p>This Privacy Policy explains how the SciSuite team ("we", "us", "our") collects, uses, and protects your information when you visit the SciSuite website or use SciSuite software (GuideMi, WesternBo, ImageXi, ChartEr, SciPanel). By using our website or software, you agree to the practices described below.</p>
 
             <h2>1. Overview</h2>
@@ -224,10 +224,19 @@
             <ul>
                 <li><strong>Purchase information:</strong> name, email address, and billing details, collected through our payment processor when you purchase a license.</li>
                 <li><strong>License activation data:</strong> your email address and registration key, transmitted to our verification server over a secure connection to validate your license.</li>
+                <li><strong>Trial and software usage data:</strong> when the software checks trial status, the following information is transmitted to our server:
+                    <ul>
+                        <li>A hashed device identifier (a one-way hash derived from your computer name and username, which cannot be reversed to reveal the original values)</li>
+                        <li>Your IP address</li>
+                        <li>Approximate location data derived from your IP address (country, region, city, and network organization name)</li>
+                        <li>A usage counter that tracks how many operations have been performed during the trial period</li>
+                    </ul>
+                    This data is used solely to enforce trial period limits, prevent abuse, and understand our user base in aggregate.
+                </li>
                 <li><strong>Communication data:</strong> any information you provide when contacting us via email.</li>
                 <li><strong>Website usage data:</strong> basic server logs (IP address, browser type, pages visited, timestamps) collected automatically when you visit our website.</li>
             </ul>
-            <p>The plugins themselves store all settings and preferences locally within Adobe Photoshop's or Illustrator's application data. No user-generated content (images, figures, or artwork) is transmitted to us.</p>
+            <p>The plugins themselves store all settings and preferences locally within Adobe Photoshop's or Illustrator's application data. Trial status is verified with an external server as described above, but no user-generated content (images, figures, or artwork) is ever transmitted to us.</p>
 
             <h2>3. How We Use Information</h2>
             <p>We use the information we collect to:</p>
@@ -237,6 +246,7 @@
                 <li>Provide technical support</li>
                 <li>Send important service announcements (e.g., security updates, terms changes)</li>
                 <li>Comply with legal and tax obligations</li>
+                <li>Enforce trial period limits and prevent trial abuse</li>
                 <li>Detect and prevent fraud or abuse</li>
             </ul>
             <p>We do not use your information for advertising or sell it to third parties.</p>
@@ -263,6 +273,7 @@
             <ul>
                 <li><strong>Creem (Armitage Labs OÜ):</strong> our payment processor and Merchant of Record, which handles checkout, tax compliance, and payment data.</li>
                 <li><strong>GitHub Pages:</strong> hosts our website and collects standard server logs.</li>
+                <li><strong>Cloudflare (Cloudflare, Inc.):</strong> our trial verification server runs on Cloudflare Workers with a Cloudflare D1 database. Cloudflare processes requests and provides the IP-based geolocation data. See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>.</li>
             </ul>
             <p>When you make a purchase, your payment information is collected and processed directly by our payment processor. We do not store your full credit card details on our servers.</p>
 
@@ -274,6 +285,7 @@
             <ul>
                 <li>Purchase and license records are retained for as long as required by tax and accounting laws (typically 7 years)</li>
                 <li>Support communications are retained for up to 3 years</li>
+                <li>Trial usage records (device hash, IP, location, usage counter) are retained for up to 12 months after the last activity, then deleted or anonymized</li>
                 <li>Server logs are retained for up to 12 months</li>
             </ul>
             <p>After these periods, data is deleted or anonymized.</p>
