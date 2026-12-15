@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.2.2",
+    "latestVersion": "1.2.3",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Updated the 7-day trial. Updated our Privacy Policy."
+    "releaseNotes": "Fixed the direction of rotation bug in the Adv Line Marker section."
 }
