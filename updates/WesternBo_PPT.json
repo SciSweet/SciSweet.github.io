@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.2.3",
+    "latestVersion": "1.2.4",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Fixed the direction of rotation bug in the Adv Line Marker section."
+    "releaseNotes": "The plugin detects updates automatically."
 }
