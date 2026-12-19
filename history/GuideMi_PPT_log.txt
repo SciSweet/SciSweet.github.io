@@ -10,3 +10,4 @@ v1.0.8 11/12/2026 Added more snap guide function buttons. Optimized the Clear on
 v1.2.1 12/12/2026 Added 7-day trial. Added Selection Pane feature. UI improvements and minor bug fixes.
 v1.2.2 12/14/2026 Updated the 7-days trial. Updated our Privacy Policy.
 v1.2.3 12/16/2026 The plugin detects updates automatically.
+v1.2.4 12/18/2026 Updated the trial system.
