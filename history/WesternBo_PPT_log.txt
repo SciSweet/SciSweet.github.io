@@ -11,3 +11,4 @@ v1.2.2 12/14/2026 Updated the 7-days trial. Updated our Privacy Policy.
 v1.2.3 12/15/2026 Fixed the direction of rotation bug in the Adv Line Marker section.
 v1.2.4 12/16/2026 The plugin detects updates automatically.
 v1.2.5 12/18/2026 Updated the trial system.
+v1.2.6 12/24/2026 Added Stacking Order function. Fixed some minors.

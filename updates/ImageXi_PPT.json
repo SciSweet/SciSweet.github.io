@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.0.4",
+    "latestVersion": "1.0.5",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Added Ruler Ticks to the Scale Bar Style function. Updated the trial system."
+    "releaseNotes": "Added Arrow Marker and Stacking Order functions. Fixed some minors."
 }

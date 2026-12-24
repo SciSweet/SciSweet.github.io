@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.2.5",
+    "latestVersion": "1.2.6",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Updated the trial system."
+    "releaseNotes": "Added Stacking Order function. Fixed some minors."
 }
