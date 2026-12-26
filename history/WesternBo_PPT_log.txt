@@ -12,3 +12,4 @@ v1.2.3 12/15/2026 Fixed the direction of rotation bug in the Adv Line Marker sec
 v1.2.4 12/16/2026 The plugin detects updates automatically.
 v1.2.5 12/18/2026 Updated the trial system.
 v1.2.6 12/24/2026 Added Stacking Order function. Fixed some minors.
+v1.2.7 12/26/2026 Fixed the shape rotation bounding box bug. We would like to thank Qing Long for responsibly reporting this issue.

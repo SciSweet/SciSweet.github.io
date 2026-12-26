@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.2.6",
+    "latestVersion": "1.2.7",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Added Stacking Order function. Fixed some minors."
+    "releaseNotes": "Fixed the shape rotation bounding box bug. We would like to thank Qing Long for responsibly reporting this issue."
 }

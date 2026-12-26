@@ -3,3 +3,4 @@ v1.0.2 12/14/2026 Fix a bug in the duplicated image check funciton. Added anothe
 v1.0.3 12/16/2026 The plugin detects updates automatically.
 v1.0.4 12/18/2026 Added Ruler Ticks to the Scale Bar Style function. Updated the trial system.
 v1.0.5 12/24/2026 Added Arrow Marker and Stacking Order functions. Fixed some minors.
+v1.0.7 12/26/2026 Fixed the shape rotation bounding box bug and the Symbol Marker icon misalignment on Windows 11. We would like to thank Qing Long for responsibly reporting these issues.

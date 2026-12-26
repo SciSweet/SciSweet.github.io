@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.2.5",
+    "latestVersion": "1.2.6",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Fixed some minors."
+    "releaseNotes": "Fixed the shape rotation bounding box bug. We would like to thank Qing Long for responsibly reporting this issue."
 }
