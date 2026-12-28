@@ -1,5 +1,5 @@
 {
-    "latestVersion": "1.0.7",
+    "latestVersion": "1.0.8",
     "downloadUrl": "https://scisuite.cc",
-    "releaseNotes": "Fixed the shape rotation bounding box bug and the Symbol Marker icon misalignment on Windows 11. We would like to thank Qing Long for responsibly reporting these issues."
+    "releaseNotes": "Fixed the duplicate offset bug in the Inset section. Updated some other minors."
 }
