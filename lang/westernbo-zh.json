@@ -1,7 +1,7 @@
 {
     "page-title": "WesternBo — SciSuite 插件",
     "plugin-tagline": "Western Blot 与凝胶工具",
-    "plugin-overview": "WesternBo 是专为 Western Blot 图像处理设计的 Photoshop/Illustrator CEP 插件，帮助研究人员快速、准确地对 WB 图像进行标注、排版和美化。所有图形元素均以矢量形状图层实现，确保在任意缩放下均清晰渲染。",
+    "plugin-overview": "WesternBo 是专为 Western Blot 图像处理设计的 Photoshop/Illustrator/PowerPoint 插件，帮助研究人员快速、准确地对 WB 图像进行标注、排版和美化。所有图形元素均以矢量形状图层实现，确保在任意缩放下均清晰渲染。",
     "sec-interface": "界面概览",
     "sec-features": "核心功能",
     "sec-pricing": "价格（支持支付宝余额和余额宝）",

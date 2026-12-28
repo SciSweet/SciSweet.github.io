@@ -1,7 +1,7 @@
 {
     "page-title": "ChartEr — SciSuite 插件",
     "plugin-tagline": "图表标注与表格",
-    "plugin-overview": "ChartEr 是针对图表标注和科学出版物图表制备优化的 Photoshop/Illustrator CEP 插件。它帮助研究人员快速完成图表标注、表格绘制和统计标记。所有图形元素均以矢量形状图层创建。",
+    "plugin-overview": "ChartEr 是针对图表标注和科学出版物图表制备优化的 Photoshop/Illustrator/PowerPoint 插件。它帮助研究人员快速完成图表标注、表格绘制和统计标记。所有图形元素均以矢量形状图层创建。",
     "sec-interface": "界面概览",
     "sec-features": "核心功能",
     "sec-pricing": "价格（支持支付宝余额和余额宝）",
@@ -32,6 +32,7 @@
     "footer-join-text": "我们欢迎各种形式的贡献——功能建议、Bug 报告、翻译或代码。如果你希望参与本项目，请联系我们 (contact@scisuite.cc)。重要贡献者将被列为开发者。",
     "dl-tip-ps": "下载 Photoshop 版",
     "dl-tip-ai": "下载 Illustrator 版",
+    "dl-tip-ppt": "下载 PowerPoint 版",
     "nav-install": "安装",
     "nav-sparkript": "星火脚本"
 }

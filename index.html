@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#09090b">
-    <title>SciSuite — Scientific Image &amp; Figure Plugins for Adobe Photoshop &amp; Illustrator</title>
+    <title>SciSuite — Scientific Image &amp; Figure Plugins for Adobe Photoshop, Illustrator &amp; PowerPoint</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
@@ -14,14 +14,14 @@
 
     <!-- Open Graph -->
     <meta property="og:title" content="SciSuite, Science Should Be Sweet!">
-    <meta property="og:description" content="220+ specialized tools across 5 plugins for scientific image processing and typesetting in Adobe Photoshop & Illustrator.">
-    <meta name="description" content="220+ specialized tools across 5 plugins for scientific image processing and typesetting in Adobe Photoshop &amp; Illustrator.">
+    <meta property="og:description" content="220+ specialized tools across 5 plugins for scientific image processing and typesetting in Adobe Photoshop, Illustrator & PowerPoint.">
+    <meta name="description" content="220+ specialized tools across 5 plugins for scientific image processing and typesetting in Adobe Photoshop, Illustrator &amp; PowerPoint.">
     <meta property="og:image" content="https://scisuite.cc/img/og-image.png">
     <meta property="og:url" content="https://scisuite.cc/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="SciSuite, Science Should Be Sweet!">
-    <meta name="twitter:description" content="220+ specialized tools across 5 plugins for scientific image processing and typesetting in Adobe Photoshop & Illustrator.">
+    <meta name="twitter:description" content="220+ specialized tools across 5 plugins for scientific image processing and typesetting in Adobe Photoshop, Illustrator & PowerPoint.">
     <meta name="twitter:image" content="https://scisuite.cc/img/og-image.png">
 
 
@@ -44,6 +44,8 @@
             --c-ps: #31a8ff;
             --c-ai: #ff9a00;
             --c-ps-glow: rgba(49, 168, 255, 0.10);
+            --c-ppt: #d04423;
+            --c-ppt-glow: rgba(208, 68, 35, 0.10);
             --c-ai-glow: rgba(255, 154, 0, 0.10);
             --c-tag-bg: #1a1a20;
             --font-display: Arial, Helvetica, sans-serif;
@@ -330,10 +332,12 @@
         .p-plat { font-size: 9px; font-weight: 600; padding: 3px 6px; border-radius: 3px; letter-spacing: 0.04em; }
         .p-plat.ps { background: var(--c-ps-glow); color: var(--c-ps); border: 1px solid rgba(49,168,255,0.12); }
         .p-plat.ai { background: var(--c-ai-glow); color: var(--c-ai); border: 1px solid rgba(255,154,0,0.12); }
+        .p-plat.ppt { background: var(--c-ppt-glow); color: var(--c-ppt); border: 1px solid rgba(208,68,35,0.12); }
         a.p-plat { position: relative; cursor: pointer; transition: all var(--ease); text-decoration: none; }
         a.p-plat:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
         a.p-plat.ps:hover { background: rgba(49,168,255,0.18); border-color: rgba(49,168,255,0.3); }
         a.p-plat.ai:hover { background: rgba(255,154,0,0.18); border-color: rgba(255,154,0,0.3); }
+        a.p-plat.ppt:hover { background: rgba(208,68,35,0.18); border-color: rgba(208,68,35,0.3); }
         a.p-plat::after {
             content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
             padding: 5px 10px; border-radius: 4px; background: var(--c-text); color: var(--c-bg);
@@ -690,7 +694,7 @@
             <div class="hero-slide">
                 <div class="hero-slide-intro">
                     <h3 class="intro-headline"><span data-i18n="slide-headline">Life is short, use <span style="color:#f44;">SciSuite</span>.</span></h3>
-                    <p class="intro-desc" data-i18n="slide-desc">A scientific image processing<br>and figure typesetting plugin suite<br>for Adobe <span style="color:var(--c-ps);">Photoshop</span> and <span style="color:var(--c-ai);">Illustrator</span>.</p>
+                    <p class="intro-desc" data-i18n="slide-desc">A scientific image processing<br>and figure typesetting plugin suite<br>for Adobe <span style="color:var(--c-ps);">Photoshop</span>, <span style="color:var(--c-ai);">Illustrator</span>,<br>and <span style="color:var(--c-ppt);">PowerPoint</span>.</p>
                 </div>
             </div>
             <!-- Slide 1: Chinese version — 毛笔字竖排古诗 (hidden)
@@ -867,7 +871,7 @@
             <div class="p-card-tagline"><span data-i18n="pc-guidemi-tagline">Guide &amp; Layout Management</span></div>
             <p data-i18n="pc-guidemi-desc">Margins, grids, golden ratio, unequal divisions, and guide layout snapshots with smart boundary detection and live preview.</p>
             <div class="p-card-foot">
-                <div class="p-card-platforms"><a href="#" data-plugin="GuideMi" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="GuideMi" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a></div>
+                <div class="p-card-platforms"><a href="#" data-plugin="GuideMi" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="GuideMi" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a><a href="#" data-plugin="GuideMi" data-platform="PPT" class="p-plat ppt" data-tip="Download for PowerPoint" data-i18n-tip="dl-tip-ppt" download>P</a></div>
                 <a href="guidemi/index.html" class="p-card-link"><span data-i18n="pc-details">Details</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
             </div>
         </div>
@@ -878,7 +882,7 @@
             <div class="p-card-tagline"><span data-i18n="pc-westernbo-tagline">Western Blot &amp; Gel Tools</span></div>
             <p data-i18n="pc-westernbo-desc">Lane labeling, molecular weight markers, band resizing, stroke borders, line markers, and plus/minus matrices for blot figures.</p>
             <div class="p-card-foot">
-                <div class="p-card-platforms"><a href="#" data-plugin="WesternBo" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="WesternBo" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a></div>
+                <div class="p-card-platforms"><a href="#" data-plugin="WesternBo" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="WesternBo" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a><a href="#" data-plugin="WesternBo" data-platform="PPT" class="p-plat ppt" data-tip="Download for PowerPoint" data-i18n-tip="dl-tip-ppt" download>P</a></div>
                 <a href="westernbo/index.html" class="p-card-link"><span data-i18n="pc-details">Details</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
             </div>
         </div>
@@ -889,7 +893,7 @@
             <div class="p-card-tagline"><span data-i18n="pc-imagexi-tagline">Microscopy Image Processing</span></div>
             <p data-i18n="pc-imagexi-desc">Scale bars, channel split/merge, pseudo-color LUTs, magnified insets, sequential labeling, and batch layer resizing for microscopy figures.</p>
             <div class="p-card-foot">
-                <div class="p-card-platforms"><a href="#" data-plugin="ImageXi" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="ImageXi" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a></div>
+                <div class="p-card-platforms"><a href="#" data-plugin="ImageXi" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="ImageXi" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a><a href="#" data-plugin="ImageXi" data-platform="PPT" class="p-plat ppt" data-tip="Download for PowerPoint" data-i18n-tip="dl-tip-ppt" download>P</a></div>
                 <a href="imagexi/index.html" class="p-card-link"><span data-i18n="pc-details">Details</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
             </div>
         </div>
@@ -900,7 +904,7 @@
             <div class="p-card-tagline"><span data-i18n="pc-charter-tagline">Chart Annotation &amp; Tables</span></div>
             <p data-i18n="pc-charter-desc">Significance marks, bar resizing, advanced line markers, table drawing, and phrase bank for annotating charts and graphs.</p>
             <div class="p-card-foot">
-                <div class="p-card-platforms"><a href="#" data-plugin="ChartEr" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="ChartEr" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a></div>
+                <div class="p-card-platforms"><a href="#" data-plugin="ChartEr" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="ChartEr" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a><a href="#" data-plugin="ChartEr" data-platform="PPT" class="p-plat ppt" data-tip="Download for PowerPoint" data-i18n-tip="dl-tip-ppt" download>P</a></div>
                 <a href="charter/index.html" class="p-card-link"><span data-i18n="pc-details">Details</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
             </div>
         </div>
@@ -911,7 +915,7 @@
             <div class="p-card-tagline"><span data-i18n="pc-scipanel-tagline">Figure Panel Assembly</span></div>
             <p data-i18n="pc-scipanel-desc">Multi-panel layout with smart resize, alignment, distribution, ABC labeling, figure labels, dimension markers, and batch export to PNG/TIFF/PDF.</p>
             <div class="p-card-foot">
-                <div class="p-card-platforms"><a href="#" data-plugin="SciPanel" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="SciPanel" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a></div>
+                <div class="p-card-platforms"><a href="#" data-plugin="SciPanel" data-platform="PS" class="p-plat ps" data-tip="Download for Photoshop" data-i18n-tip="dl-tip-ps" download>Ps</a><a href="#" data-plugin="SciPanel" data-platform="AI" class="p-plat ai" data-tip="Download for Illustrator" data-i18n-tip="dl-tip-ai" download>Ai</a><a href="#" data-plugin="SciPanel" data-platform="PPT" class="p-plat ppt" data-tip="Download for PowerPoint" data-i18n-tip="dl-tip-ppt" download>P</a></div>
                 <a href="scipanel/index.html" class="p-card-link"><span data-i18n="pc-details">Details</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
             </div>
         </div>

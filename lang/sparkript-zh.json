@@ -16,7 +16,7 @@
     "footer-cite-text": "请在图注和材料与方法部分引用本插件：<br><em>Figures were prepared with SciSuite plugins (GuideMi, WesternBo, ImageXi, ChartEr, and SciPanel).</em>",
     "footer-join-text": "我们欢迎各种形式的贡献——功能建议、Bug 报告、翻译或代码。如果你希望参与本项目，请联系我们 (contact@scisuite.cc)。重要贡献者将被列为开发者。",
     "header-title": "星火脚本",
-    "header-desc": "每个 SciSuite 插件都内置了 <strong>Custom Scripts</strong> 区域，提供可自定义的按钮插槽。你可以添加更多插槽，将任何 Photoshop/Illustrator 脚本绑定到按钮上，还能重命名、设置自定义颜色和图标，单击即可运行。本页面收集社区分享的脚本——下载后绑定到你的面板即可使用。",
+    "header-desc": "每个 SciSuite 插件都内置了 <strong>Custom Scripts</strong> 区域，提供可自定义的按钮插槽。你可以添加更多插槽，将任何 Photoshop/Illustrator/PowerPoint 脚本绑定到按钮上，还能重命名、设置自定义颜色和图标，单击即可运行。本页面收集社区分享的脚本——下载后绑定到你的面板即可使用。",
     "how-title": "使用方法",
     "how-1-title": "选择插槽",
     "how-1-desc": "每个插件面板都有 Custom Scripts 区域，默认提供 8 个空白按钮插槽。不够用？点击底部的 \"+\" 按钮即可添加更多。",
@@ -27,6 +27,6 @@
     "scripts-title": "社区脚本",
     "scripts-desc": "用户分享的脚本将显示在这里。成为第一个贡献者吧！",
     "coming-title": "即将上线",
-    "coming-desc": "随着用户开始分享，社区脚本将汇集于此。如果你有自己编写的原创 Photoshop 或 Illustrator 脚本，欢迎提交，帮助更多科研同行！每位贡献者都将被列入我们的<a href='../credits/index.html' style='color:var(--c-accent-light);'>致谢</a>页面，我们还将定期评选最受欢迎的原创脚本，并为作者提供 $100 现金奖励或 SciSuite 折扣码。",
+    "coming-desc": "随着用户开始分享，社区脚本将汇集于此。如果你有自己编写的原创 Photoshop、Illustrator 或 PowerPoint 脚本，欢迎提交，帮助更多科研同行！每位贡献者都将被列入我们的<a href='../credits/index.html' style='color:var(--c-accent-light);'>致谢</a>页面，我们还将定期评选最受欢迎的原创脚本，并为作者提供 $100 现金奖励或 SciSuite 折扣码。",
     "coming-btn": "提交脚本"
 }
