@@ -464,6 +464,20 @@
             </div>
         </div>
 
+        <div class="faq-item">
+            <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+                <span class="faq-label" data-i18n="q17-label">Q17:</span>
+                <span class="faq-text"><span data-i18n="q17">(PowerPoint only) I installed the plugin and can see its icon on the ribbon, but clicking it does not open the plugin panel. What should I do?</span></span>
+                <svg class="faq-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <span class="faq-label" data-i18n="a17-label">A17:</span>
+                    <p data-i18n="a17">This usually happens when PowerPoint was not fully closed before the plugin was installed. Even after closing the window, the <strong>POWERPNT.EXE</strong> process may still be running in the background, which prevents the add-in from loading correctly. Simply close PowerPoint completely (you can verify in Task Manager that POWERPNT.EXE is no longer running), then reopen it — the plugin panel should appear normally.</p>
+                </div>
+            </div>
+        </div>
+
     </div>
 </div></main>
 
