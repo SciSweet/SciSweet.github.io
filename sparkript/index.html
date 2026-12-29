@@ -401,7 +401,6 @@
                 <button class="filter-pill active" data-filter="all" data-i18n="filter-all">All</button>
                 <button class="filter-pill ps" data-filter="ps">Ps</button>
                 <button class="filter-pill ai" data-filter="ai">Ai</button>
-                <button class="filter-pill ppt" data-filter="ppt">PPT</button>
             </div>
             <select class="sort-select" id="sortSelect">
                 <option value="updated" data-i18n="sort-updated">Recently Updated</option>
@@ -461,7 +460,6 @@
     var isZh = localStorage.getItem('scisuite-lang') === 'zh';
 
     var PLATFORM_LABELS = { ps: 'Photoshop', ai: 'Illustrator', ppt: 'PowerPoint' };
-    var SCRIPT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
     var DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 
     function formatDate(dateStr) {
@@ -490,14 +488,13 @@
 
         return '<div class="script-card" data-platforms="' + s.platforms.join(',') + '">'
             + '<div class="script-card-head">'
-            + '<div class="script-card-icon ' + primaryPlatform + '">' + SCRIPT_ICON + '</div>'
             + '<div class="script-card-title">' + s.name + '</div>'
             + '</div>'
             + '<div class="script-card-desc">' + desc + '</div>'
             + '<div class="script-card-meta">' + tags + '<span class="script-tag">v' + (s.version || '1.0') + '</span></div>'
             + '<div class="script-card-footer">'
             + '<div class="script-card-info">'
-            + '<span>' + authorLabel + ': ' + (s.author || 'Anonymous') + '</span>'
+            + '<span>' + authorLabel + ': ' + (s.author || 'Anonymous User') + '</span>'
             + '<span>' + uploadedLabel + ': ' + formatDate(s.uploaded) + '</span>'
             + (s.updated !== s.uploaded ? '<span>' + updatedLabel + ': ' + formatDate(s.updated) + '</span>' : '')
             + '</div>'
