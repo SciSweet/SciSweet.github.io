@@ -39,6 +39,7 @@
             --c-accent-2: #10b981;
             --c-ps: #31a8ff;
             --c-ai: #ff9a00;
+            --c-ppt: #d04423;
             --font-display: Arial, Helvetica, sans-serif;
             --font-body: Arial, Helvetica, sans-serif;
             --r-sm: 6px; --r-md: 12px; --r-lg: 20px; --r-xl: 28px;
@@ -77,8 +78,8 @@
         .nav-mid a:hover { color: var(--c-text); }
         .nav-mid a.active { color: var(--c-text); font-weight: 600; }
         @media (max-width: 768px) { .nav-mid { display: none; } }
-        @media (max-width: 700px) { .how-steps { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 480px) { .how-steps { grid-template-columns: 1fr; } }
+        @media (max-width: 700px) { .how-steps { grid-template-columns: repeat(2, 1fr) !important; } }
+        @media (max-width: 480px) { .how-steps { grid-template-columns: 1fr !important; } }
 
         /* Page header */
         .page-content {
@@ -137,55 +138,146 @@
             font-size: 14px; color: var(--c-text-secondary); margin-bottom: 24px;
         }
 
+        /* Toolbar: search + filter + sort */
+        .scripts-toolbar {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            flex: 1; min-width: 200px; max-width: 360px;
+            position: relative;
+        }
+        .search-box svg {
+            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+            width: 16px; height: 16px; color: var(--c-text-muted);
+            pointer-events: none;
+        }
+        .search-box input {
+            width: 100%; padding: 9px 12px 9px 36px;
+            background: var(--c-bg-card); border: 1px solid var(--c-border);
+            border-radius: var(--r-sm); color: var(--c-text);
+            font-size: 13px; font-family: var(--font-body);
+            outline: none; transition: border-color var(--ease);
+        }
+        .search-box input::placeholder { color: var(--c-text-muted); }
+        .search-box input:focus { border-color: var(--c-accent); }
+
+        .filter-pills {
+            display: flex; gap: 6px;
+        }
+        .filter-pill {
+            padding: 6px 14px; border-radius: 20px;
+            font-size: 12px; font-weight: 500; font-family: var(--font-body);
+            border: 1px solid var(--c-border); background: transparent;
+            color: var(--c-text-muted); cursor: pointer;
+            transition: all var(--ease);
+        }
+        .filter-pill:hover { border-color: var(--c-text-muted); color: var(--c-text-secondary); }
+        .filter-pill.active { border-color: var(--c-accent); color: var(--c-accent-light); background: var(--c-accent-glow); }
+        .filter-pill.active.ps { border-color: var(--c-ps); color: var(--c-ps); background: rgba(49,168,255,0.08); }
+        .filter-pill.active.ai { border-color: var(--c-ai); color: var(--c-ai); background: rgba(255,154,0,0.08); }
+        .filter-pill.active.ppt { border-color: var(--c-ppt); color: var(--c-ppt); background: rgba(208,68,35,0.08); }
+
+        .sort-select {
+            padding: 7px 10px; background: var(--c-bg-card); border: 1px solid var(--c-border);
+            border-radius: var(--r-sm); color: var(--c-text-secondary);
+            font-size: 12px; font-family: var(--font-body); cursor: pointer;
+            outline: none; transition: border-color var(--ease);
+        }
+        .sort-select:focus { border-color: var(--c-accent); }
+        .sort-select option { background: var(--c-bg-card); color: var(--c-text); }
+
         /* Script cards */
         .script-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px;
+            background: var(--c-border); border-radius: var(--r-lg); overflow: hidden;
+        }
+        .script-grid:empty {
+            background: transparent;
         }
         .script-card {
-            background: var(--c-bg-card); border: 1px solid var(--c-border);
-            border-radius: var(--r-md); padding: 24px;
-            transition: border-color var(--ease), background var(--ease);
+            background: var(--c-bg-card);
+            padding: 24px 28px;
+            display: flex; flex-direction: column;
+            transition: background var(--ease);
         }
-        .script-card:hover { background: var(--c-bg-card-hover); border-color: var(--c-accent); }
+        .script-card:hover { background: var(--c-bg-card-hover); }
+
         .script-card-head {
-            display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
         }
         .script-card-icon {
-            width: 36px; height: 36px; border-radius: var(--r-sm);
+            flex-shrink: 0; width: 36px; height: 36px; border-radius: var(--r-sm);
             display: flex; align-items: center; justify-content: center;
-            font-size: 18px;
+            background: rgba(255,154,0,0.08);
         }
+        .script-card-icon svg { width: 20px; height: 20px; }
+        .script-card-icon.ps { background: rgba(49,168,255,0.08); }
+        .script-card-icon.ps svg { color: var(--c-ps); }
+        .script-card-icon.ai { background: rgba(255,154,0,0.08); }
+        .script-card-icon.ai svg { color: var(--c-ai); }
+        .script-card-icon.ppt { background: rgba(208,68,35,0.08); }
+        .script-card-icon.ppt svg { color: var(--c-ppt); }
+
         .script-card-title {
-            font-family: var(--font-display); font-size: 16px; font-weight: 600;
+            font-family: var(--font-display); font-size: 15px; font-weight: 600;
         }
+
         .script-card-desc {
             font-size: 13px; color: var(--c-text-secondary); line-height: 1.6;
+            margin-bottom: 14px; flex: 1;
+        }
+
+        .script-card-meta {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
             margin-bottom: 14px;
         }
-        .script-card-meta {
-            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-        }
         .script-tag {
-            font-size: 11px; font-weight: 500; padding: 3px 8px;
+            font-size: 11px; font-weight: 500; padding: 2px 8px;
             border-radius: 20px; border: 1px solid var(--c-border);
-            color: var(--c-text-muted);
+            color: var(--c-text-muted); white-space: nowrap;
         }
         .script-tag.ps { color: var(--c-ps); border-color: rgba(49,168,255,0.25); }
         .script-tag.ai { color: var(--c-ai); border-color: rgba(255,154,0,0.25); }
+        .script-tag.ppt { color: var(--c-ppt); border-color: rgba(208,68,35,0.25); }
 
-        /* Coming soon placeholder */
-        .coming-soon {
-            text-align: center; padding: 56px 20px;
+        .script-card-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 14px; border-top: 1px solid var(--c-border-subtle);
+        }
+        .script-card-info {
+            font-size: 11.5px; color: var(--c-text-muted); line-height: 1.5;
+        }
+        .script-card-info span { display: block; }
+
+        .btn-download {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 6px 14px; border-radius: var(--r-sm);
+            font-size: 12px; font-weight: 500; font-family: var(--font-body);
+            border: 1px solid var(--c-border); background: transparent;
+            color: var(--c-text-secondary); cursor: pointer;
+            transition: all var(--ease); text-decoration: none;
+        }
+        .btn-download:hover {
+            border-color: var(--c-accent); color: var(--c-accent-light);
+            background: var(--c-accent-glow);
+        }
+        .btn-download svg { width: 14px; height: 14px; }
+
+        /* Empty state */
+        .empty-state {
+            padding: 48px 20px; text-align: center;
+            color: var(--c-text-muted); font-size: 14px;
+        }
+
+        /* Submit CTA */
+        .submit-cta {
+            text-align: center; padding: 48px 20px;
             background: var(--c-bg-card); border: 1px dashed var(--c-border);
-            border-radius: var(--r-lg);
+            border-radius: var(--r-lg); margin-top: 32px;
         }
-        .coming-soon-icon { margin-bottom: 16px; }
-        .coming-soon-icon img { width: 48px; height: auto; }
-        .coming-soon h3 {
-            font-family: var(--font-display); font-size: 20px; margin-bottom: 8px;
-        }
-        .coming-soon p {
-            font-size: 14px; color: var(--c-text-secondary); max-width: 440px; margin: 0 auto 20px;
+        .submit-cta p {
+            font-size: 14px; color: var(--c-text-secondary); max-width: 500px; margin: 0 auto 20px;
         }
         .btn-submit-script {
             display: inline-flex; align-items: center; gap: 8px;
@@ -193,12 +285,15 @@
             font-size: 13.5px; font-weight: 500; font-family: var(--font-body);
             border: 1px solid var(--c-accent); cursor: pointer;
             background: transparent; color: var(--c-accent-light);
-            transition: all var(--ease);
+            transition: all var(--ease); text-decoration: none;
         }
-        .btn-submit-script:hover {
-            background: var(--c-accent); color: #fff;
-        }
+        .btn-submit-script:hover { background: var(--c-accent); color: #fff; }
         .btn-submit-script svg { width: 16px; height: 16px; }
+
+        /* Script count */
+        .scripts-count {
+            font-size: 12px; color: var(--c-text-muted); margin-bottom: 16px;
+        }
 
         /* Footer */
         .footer { padding: 32px clamp(20px, 5vw, 48px); border-top: 1px solid var(--c-border); }
@@ -217,6 +312,14 @@
         .footer-panel.open { max-height: 200px; padding: 20px 0 0; }
         .footer-panel p {
             font-size: 13px; color: var(--c-text-secondary); line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .scripts-toolbar { gap: 8px; }
+            .search-box { max-width: 100%; }
+            .script-grid { grid-template-columns: 1fr; }
+            .script-card { padding: 20px; }
         }
 
         /* Animation */
@@ -286,12 +389,35 @@
     <!-- Scripts -->
     <div class="scripts-section">
         <h2 data-i18n="scripts-title">Community Scripts</h2>
-        <p data-i18n="scripts-desc">Scripts shared by users will appear here. Be the first to contribute!</p>
+        <p data-i18n="scripts-desc">Scripts shared by users. Download a .jsx file and assign it to a custom button slot in any SciSuite plugin panel.</p>
 
-        <div class="coming-soon">
-            <div class="coming-soon-icon"><img src="../img/sparkript-logo-white.svg" alt="Sparkript"></div>
-            <h3 data-i18n="coming-title">Coming Soon</h3>
-            <p data-i18n="coming-desc">Community scripts will be collected here as users start sharing. Have an original Photoshop, Illustrator, or PowerPoint script you wrote yourself? Submit it and help fellow researchers! Every contributor will be credited on our <a href="../credits/index.html" style="color:var(--c-accent-light);">Credits</a> page, and we will periodically select the most popular original scripts and reward their authors with a $100 cash prize or a SciSuite discount code.</p>
+        <!-- Toolbar -->
+        <div class="scripts-toolbar">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="searchInput" placeholder="Search scripts..." data-i18n-placeholder="search-placeholder">
+            </div>
+            <div class="filter-pills" id="filterPills">
+                <button class="filter-pill active" data-filter="all" data-i18n="filter-all">All</button>
+                <button class="filter-pill ps" data-filter="ps">Ps</button>
+                <button class="filter-pill ai" data-filter="ai">Ai</button>
+                <button class="filter-pill ppt" data-filter="ppt">PPT</button>
+            </div>
+            <select class="sort-select" id="sortSelect">
+                <option value="updated" data-i18n="sort-updated">Recently Updated</option>
+                <option value="uploaded" data-i18n="sort-uploaded">Recently Uploaded</option>
+                <option value="name" data-i18n="sort-name">Name A–Z</option>
+            </select>
+        </div>
+
+        <div class="scripts-count" id="scriptsCount"></div>
+        <div class="script-grid" id="scriptGrid"></div>
+        <div class="empty-state" id="emptyState" style="display:none;" data-i18n="empty-state">No scripts match your search.</div>
+
+        <!-- Submit CTA -->
+        <div class="submit-cta">
+            <div style="margin-bottom: 16px;"><img src="../img/sparkript-logo-white.svg" alt="Sparkript" style="width: 48px; height: auto;"></div>
+            <p data-i18n="coming-desc">Have an original Photoshop, Illustrator, or PowerPoint script you wrote yourself? Submit it and help fellow researchers! Every contributor will be credited on our <a href="../credits/index.html" style="color:var(--c-accent-light);">Credits</a> page, and we will periodically select the most popular original scripts and reward their authors with a $100 cash prize or a SciSuite discount code.</p>
             <a href="../contact/index.html" class="btn-submit-script">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13"/>
@@ -325,6 +451,154 @@
     </div>
 </footer>
 
+<script>
+/* ---- Script rendering engine ---- */
+(function(){
+    var SCRIPTS = [];
+    var currentFilter = 'all';
+    var currentSearch = '';
+    var currentSort = 'updated';
+    var isZh = localStorage.getItem('scisuite-lang') === 'zh';
+
+    var PLATFORM_LABELS = { ps: 'Photoshop', ai: 'Illustrator', ppt: 'PowerPoint' };
+    var SCRIPT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>';
+    var DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '';
+        var parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        var monthsZh = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+        var m = parseInt(parts[1], 10) - 1;
+        if (isZh) return parts[0] + '年' + monthsZh[m] + parseInt(parts[2],10) + '日';
+        return months[m] + ' ' + parseInt(parts[2], 10) + ', ' + parts[0];
+    }
+
+    function renderCard(s) {
+        var primaryPlatform = s.platforms[0] || 'ai';
+        var tags = '';
+        for (var i = 0; i < s.platforms.length; i++) {
+            tags += '<span class="script-tag ' + s.platforms[i] + '">' + PLATFORM_LABELS[s.platforms[i]] + '</span>';
+        }
+
+        var desc = (isZh && s.desc_zh) ? s.desc_zh : s.desc;
+        var authorLabel = isZh ? '作者' : 'By';
+        var uploadedLabel = isZh ? '上传' : 'Uploaded';
+        var updatedLabel = isZh ? '更新' : 'Updated';
+        var downloadLabel = isZh ? '下载' : 'Download';
+
+        return '<div class="script-card" data-platforms="' + s.platforms.join(',') + '">'
+            + '<div class="script-card-head">'
+            + '<div class="script-card-icon ' + primaryPlatform + '">' + SCRIPT_ICON + '</div>'
+            + '<div class="script-card-title">' + s.name + '</div>'
+            + '</div>'
+            + '<div class="script-card-desc">' + desc + '</div>'
+            + '<div class="script-card-meta">' + tags + '<span class="script-tag">v' + (s.version || '1.0') + '</span></div>'
+            + '<div class="script-card-footer">'
+            + '<div class="script-card-info">'
+            + '<span>' + authorLabel + ': ' + (s.author || 'Anonymous') + '</span>'
+            + '<span>' + uploadedLabel + ': ' + formatDate(s.uploaded) + '</span>'
+            + (s.updated !== s.uploaded ? '<span>' + updatedLabel + ': ' + formatDate(s.updated) + '</span>' : '')
+            + '</div>'
+            + '<a href="' + s.file + '" download class="btn-download">' + DOWNLOAD_ICON + ' ' + downloadLabel + '</a>'
+            + '</div>'
+            + '</div>';
+    }
+
+    function filterAndRender() {
+        var grid = document.getElementById('scriptGrid');
+        var empty = document.getElementById('emptyState');
+        var countEl = document.getElementById('scriptsCount');
+        var query = currentSearch.toLowerCase();
+
+        var filtered = [];
+        for (var i = 0; i < SCRIPTS.length; i++) {
+            var s = SCRIPTS[i];
+            // Platform filter
+            if (currentFilter !== 'all' && s.platforms.indexOf(currentFilter) === -1) continue;
+            // Search filter
+            if (query) {
+                var haystack = (s.name + ' ' + s.desc + ' ' + (s.desc_zh || '') + ' ' + (s.author || '')).toLowerCase();
+                if (haystack.indexOf(query) === -1) continue;
+            }
+            filtered.push(s);
+        }
+
+        // Sort
+        filtered.sort(function(a, b) {
+            if (currentSort === 'name') return a.name.localeCompare(b.name);
+            if (currentSort === 'uploaded') return (b.uploaded || '').localeCompare(a.uploaded || '');
+            return (b.updated || '').localeCompare(a.updated || '');
+        });
+
+        var html = '';
+        for (var j = 0; j < filtered.length; j++) {
+            html += renderCard(filtered[j]);
+        }
+
+        grid.innerHTML = html;
+
+        if (filtered.length === 0) {
+            empty.style.display = 'block';
+            grid.style.display = 'none';
+        } else {
+            empty.style.display = 'none';
+            grid.style.display = '';
+        }
+
+        var total = SCRIPTS.length;
+        var shown = filtered.length;
+        if (isZh) {
+            countEl.textContent = '共 ' + total + ' 个脚本' + (shown < total ? '，显示 ' + shown + ' 个' : '');
+        } else {
+            countEl.textContent = total + ' scripts' + (shown < total ? ' · showing ' + shown : '');
+        }
+    }
+
+    // Event listeners
+    document.getElementById('searchInput').addEventListener('input', function() {
+        currentSearch = this.value;
+        filterAndRender();
+    });
+
+    document.getElementById('filterPills').addEventListener('click', function(e) {
+        var btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        var pills = this.querySelectorAll('.filter-pill');
+        for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        filterAndRender();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', function() {
+        currentSort = this.value;
+        filterAndRender();
+    });
+
+    // Load data
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'scripts.json?v=' + Date.now(), true);
+    xhr.onload = function() {
+        if (xhr.status === 200) {
+            try {
+                SCRIPTS = JSON.parse(xhr.responseText);
+            } catch(e) {
+                SCRIPTS = [];
+            }
+            filterAndRender();
+        }
+    };
+    xhr.onerror = function() {
+        // Fallback: try inline
+        filterAndRender();
+    };
+    xhr.send();
+})();
+</script>
+
+<!-- Footer panels -->
 <script>
 document.querySelectorAll('a[data-panel]').forEach(function(a){
     a.addEventListener('click', function(){
