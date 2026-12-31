@@ -14,3 +14,4 @@ v2.3.7 10/17/2026 Added Text Backdrop section. Added edit mode to Special Charac
 v2.3.8 10/26/2026 Use standard math minus sign (U+2212) instead of keyboard hyphen-minus for Adv Line Marker. Added Side labels for Adv Line Marker. Updated UI and translation. Fixed some minors.
 v2.3.9 11/01/2026 Adobe license keys now include 2 activations. Updated UI.
 v2.4.0 11/12/2026 Added IME (Input Method Editor) support. Clicking preset preview now also loads the configuration. Updated color preview button. Updated the icon of Border button. Updated UI and tranlation.
+v3.0.0 12/31/2026 Added the Guide Drop function. Optimized the Text Backdrop and the Sinificance Marker sections. The plugin now supports PS 2019+. Updated UI and tranlation.

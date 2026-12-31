@@ -1,5 +1,5 @@
 {
-    "latestVersion": "2.4.2",
+    "latestVersion": "3.0.0",
     "downloadUrl": "https://scisuite.cc/guidemi",
-    "releaseNotes": "Added IME (Input Method Editor) support. Added more snap guide function buttons. Optimized the Clear on Selection function. Updated the icon of Border button. Clicking preset preview now also loads the configuration. Updated UI and tranlation."
+    "releaseNotes": "The plugin now supports PS 2019+. Updated UI and tranlation."
 }

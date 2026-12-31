@@ -35,3 +35,4 @@ v2.4.4 10/17/2026 Added Blend Mode and Rotate functions. Added edit mode to Spec
 v2.4.5 10/26/2026 Use standard math minus sign (U+2212) instead of keyboard hyphen-minus for Adv Line Marker. Updated Grid Arranger and Match Color. Added Rotate Step function. Updated the Rotate function. Updated UI and translation. Fixed some minors.
 v2.4.6 11/01/2026 Adobe license keys now include 2 activations. Updated UI.
 v2.4.7 11/12/2026 Added IME (Input Method Editor) support. Fixed line weight below 1 snapping to 0.1pt instead of the correct value. Clicking preset preview now also loads the configuration. Updated color preview button. Updated the icon of Border button. Updated UI and tranlation.
+v3.0.0 12/31/2026 Added Symbol Marker and Arrow Marker functions. Optimized the Inset, Add Text, Add Label Sections. Fixed the Measure Gap function. The plugin now supports PS 2019+. Updated UI and tranlation.

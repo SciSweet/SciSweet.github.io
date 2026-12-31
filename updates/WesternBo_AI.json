@@ -1,5 +1,5 @@
 {
-    "latestVersion": "2.6.7",
+    "latestVersion": "3.0.0",
     "downloadUrl": "https://scisuite.cc/westernbo",
-    "releaseNotes": "Added TIFF save option for smart crop. Added more unit options like bp, kbp, and kb. Added image inversion feature. Added IME (Input Method Editor) support. Fixed line weight below 1 snapping to 0.1pt instead of the correct value. Clicking preset preview now also loads the configuration. Updated color preview button. Updated the icon of Border button. Updated UI and tranlation."
+    "releaseNotes": "Added Dot Blot, Splice Marker, Cover Rect, and Inversion features. Clone Number and left/right label sections now support prefix and suffix. Added indent option for Add Text section and table mode in Adv Line Marker section. The plugin now supports PS 2019+. Updated UI and tranlation."
 }
