@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#09090b">
-    <title>Sparkript — Community Scripts for SciSuite</title>
+    <title>Credits — SciSuite</title>
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png">
@@ -12,15 +12,15 @@
     <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Sparkript — Community Scripts for SciSuite">
-    <meta property="og:description" content="Browse and share user-contributed scripts for SciSuite's customizable action buttons.">
-    <meta name="description" content="Browse and share user-contributed scripts for SciSuite's customizable action buttons.">
+    <meta property="og:title" content="Credits — SciSuite">
+    <meta property="og:description" content="Core developers, contributors, and supporters behind SciSuite plugins.">
+    <meta name="description" content="Core developers, contributors, and supporters behind SciSuite plugins.">
     <meta property="og:image" content="https://scisuite.cc/img/og-image.png">
-    <meta property="og:url" content="https://scisuite.cc/sparkript/">
+    <meta property="og:url" content="https://scisuite.cc/credits/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sparkript — Community Scripts for SciSuite">
-    <meta name="twitter:description" content="Browse and share user-contributed scripts for SciSuite's customizable action buttons.">
+    <meta name="twitter:title" content="Credits — SciSuite">
+    <meta name="twitter:description" content="Core developers, contributors, and supporters behind SciSuite plugins.">
     <meta name="twitter:image" content="https://scisuite.cc/img/og-image.png">
     <style>
         :root {
@@ -39,7 +39,8 @@
             --c-accent-2: #10b981;
             --c-ps: #31a8ff;
             --c-ai: #ff9a00;
-            --c-ppt: #d04423;
+            --c-ps-glow: rgba(49, 168, 255, 0.10);
+            --c-ai-glow: rgba(255, 154, 0, 0.10);
             --font-display: Arial, Helvetica, sans-serif;
             --font-body: Arial, Helvetica, sans-serif;
             --r-sm: 6px; --r-md: 12px; --r-lg: 20px; --r-xl: 28px;
@@ -52,298 +53,103 @@
             background: var(--c-bg);
             color: var(--c-text);
             line-height: 1.6;
+            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+            touch-action: manipulation;
         }
-        a { text-decoration: none; color: inherit; }
+        a { color: inherit; text-decoration: none; }
 
         /* Nav */
         .nav {
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: rgba(9, 9, 11, 0.85);
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--c-border-subtle);
+            height: 60px; display: flex; align-items: center; justify-content: center;
             padding: 0 clamp(20px, 5vw, 48px);
-            height: 52px;
+            background: rgba(9,9,11,0.82);
+            backdrop-filter: blur(20px) saturate(1.3);
+            -webkit-backdrop-filter: blur(20px) saturate(1.3);
+            border-bottom: 1px solid var(--c-border-subtle);
         }
         .nav-inner {
-            max-width: 1200px; margin: 0 auto;
             display: flex; align-items: center; justify-content: space-between;
-            height: 100%;
+            max-width: 1200px; width: 100%;
         }
-        .nav-brand { display: flex; align-items: center; gap: 10px; }
-        .nav-brand img { height: 26px; width: 26px; }
-        .nav-brand span { font-size: 16px; font-weight: 600; color: var(--c-text); }
+        .nav-brand { display: flex; align-items: center; gap: 6px; }
+        .nav-brand .brand-logo { height: 28px; width: auto; }
+        .nav-brand .brand-text { height: 16px; width: auto; }
         .nav-mid { display: flex; gap: 28px; list-style: none; }
         .nav-mid a { font-size: 13.5px; color: var(--c-text-secondary); transition: color var(--ease); }
         .nav-mid a:hover { color: var(--c-text); }
         .nav-mid a.active { color: var(--c-text); font-weight: 600; }
         @media (max-width: 768px) { .nav-mid { display: none; } }
-        @media (max-width: 700px) { .how-steps { grid-template-columns: repeat(2, 1fr) !important; } }
-        @media (max-width: 480px) { .how-steps { grid-template-columns: 1fr !important; } }
 
-        /* Page header */
+        /* Page content */
         .page-content {
             max-width: 1200px; margin: 0 auto;
             padding: 100px 0 60px;
         }
-        .page-header { margin-bottom: 48px; }
+        .page-header {
+            margin-bottom: 48px;
+        }
         .page-header h1 {
             font-family: var(--font-display);
             font-size: clamp(36px, 5vw, 56px);
             font-weight: 400; line-height: 1.1; letter-spacing: -0.02em;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
-        .page-header-desc {
-            font-size: 15px; color: var(--c-text-secondary); line-height: 1.7;
-            max-width: 640px;
+        .page-header p {
+            font-size: 16px; color: var(--c-text-secondary); line-height: 1.8;
+            max-width: 780px;
         }
 
-        /* How it works */
-        .how-section { margin-bottom: 56px; }
-        .how-section h2 {
+        /* Credits sections */
+        .credits-section {
+            margin-bottom: 48px;
+        }
+        .credits-section-title {
             font-family: var(--font-display);
-            font-size: clamp(28px, 3.5vw, 40px); font-weight: 500; margin-bottom: 20px;
-            color: var(--c-text);
+            font-size: clamp(22px, 3vw, 28px);
+            font-weight: 400; letter-spacing: -0.01em;
+            margin-bottom: 20px; color: var(--c-text);
         }
-        .how-steps {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--c-border); border-radius: var(--r-lg); overflow: hidden;
-        }
-        .how-step {
-            background: var(--c-bg-card); padding: 32px 24px;
-            transition: background var(--ease);
-        }
-        .how-step:hover { background: var(--c-bg-card-hover); }
-        .how-step-num {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 28px; height: 28px; border-radius: 50%;
-            background: var(--c-accent); color: #fff;
-            font-size: 13px; font-weight: 700; margin-bottom: 12px;
-        }
-        .how-step h3 {
-            font-family: var(--font-display);
-            font-size: 15px; font-weight: 600; margin-bottom: 6px;
-        }
-        .how-step p {
-            font-size: 13px; color: var(--c-text-secondary); line-height: 1.6;
-        }
-
-        /* Scripts section */
-        .scripts-section { margin-bottom: 56px; }
-        .scripts-section h2 {
-            font-family: var(--font-display);
-            font-size: clamp(28px, 3.5vw, 40px); font-weight: 500; margin-bottom: 8px;
-            color: var(--c-text);
-        }
-        .scripts-section > p {
-            font-size: 14px; color: var(--c-text-secondary); margin-bottom: 24px;
-        }
-
-        /* Toolbar: search + filter + sort */
-        .scripts-toolbar {
-            display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-        .search-box {
-            flex: 1; min-width: 200px; max-width: 360px;
-            position: relative;
-        }
-        .search-box svg {
-            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-            width: 16px; height: 16px; color: var(--c-text-muted);
-            pointer-events: none;
-        }
-        .search-box input {
-            width: 100%; padding: 9px 12px 9px 36px;
-            background: var(--c-bg-card); border: 1px solid var(--c-border);
-            border-radius: var(--r-sm); color: var(--c-text);
-            font-size: 13px; font-family: var(--font-body);
-            outline: none; transition: border-color var(--ease);
-        }
-        .search-box input::placeholder { color: var(--c-text-muted); }
-        .search-box input:focus { border-color: var(--c-accent); }
-
-        .filter-pills {
-            display: flex; gap: 6px;
-        }
-        .filter-pill {
-            padding: 6px 14px; border-radius: 20px;
-            font-size: 12px; font-weight: 500; font-family: var(--font-body);
-            border: 1px solid var(--c-border); background: transparent;
-            color: var(--c-text-muted); cursor: pointer;
-            transition: all var(--ease);
-        }
-        .filter-pill:hover { border-color: var(--c-text-muted); color: var(--c-text-secondary); }
-        .filter-pill.active { border-color: var(--c-accent); color: var(--c-accent-light); background: var(--c-accent-glow); }
-        .filter-pill.active.ps { border-color: var(--c-ps); color: var(--c-ps); background: rgba(49,168,255,0.08); }
-        .filter-pill.active.ai { border-color: var(--c-ai); color: var(--c-ai); background: rgba(255,154,0,0.08); }
-        .filter-pill.active.ppt { border-color: var(--c-ppt); color: var(--c-ppt); background: rgba(208,68,35,0.08); }
-
-        .sort-select {
-            padding: 7px 10px; background: var(--c-bg-card); border: 1px solid var(--c-border);
-            border-radius: var(--r-sm); color: var(--c-text-secondary);
-            font-size: 12px; font-family: var(--font-body); cursor: pointer;
-            outline: none; transition: border-color var(--ease);
-        }
-        .sort-select:focus { border-color: var(--c-accent); }
-        .sort-select option { background: var(--c-bg-card); color: var(--c-text); }
-
-        /* Script cards */
-        .script-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1px;
+        .credits-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
             background: var(--c-border); border-radius: var(--r-lg); overflow: hidden;
         }
-        .script-grid:empty {
-            background: transparent;
-        }
-        .script-card {
-            background: var(--c-bg-card);
-            padding: 24px 28px;
-            display: flex; flex-direction: column;
+        .credit-card {
+            background: var(--c-bg-card); padding: 24px 28px;
+            display: flex; align-items: center; gap: 16px;
             transition: background var(--ease);
         }
-        .script-card:hover { background: var(--c-bg-card-hover); }
-
-        .script-card-head {
-            display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+        .credit-card:hover { background: var(--c-bg-card-hover); }
+        .credit-avatar {
+            flex-shrink: 0; width: 64px; height: 64px; border-radius: 0;
+            background: none; border: none;
+            display: grid; place-items: center;
+            font-size: 18px; font-weight: 700; color: var(--c-text-muted);
         }
-        .script-card-icon {
-            flex-shrink: 0; width: 36px; height: 36px; border-radius: var(--r-sm);
-            display: flex; align-items: center; justify-content: center;
-            background: rgba(255,154,0,0.08);
+        .credit-avatar svg { width: 64px; height: 64px; }
+        .credit-info {
+            display: flex; flex-direction: column; gap: 4px; min-width: 0;
         }
-        .script-card-icon svg { width: 20px; height: 20px; }
-        .script-card-icon.ps { background: rgba(49,168,255,0.08); }
-        .script-card-icon.ps svg { color: var(--c-ps); }
-        .script-card-icon.ai { background: rgba(255,154,0,0.08); }
-        .script-card-icon.ai svg { color: var(--c-ai); }
-        .script-card-icon.ppt { background: rgba(208,68,35,0.08); }
-        .script-card-icon.ppt svg { color: var(--c-ppt); }
-
-        .script-card-title {
-            font-family: var(--font-display); font-size: 15px; font-weight: 600;
+        .credit-name {
+            font-size: 15px; font-weight: 600; color: var(--c-text);
         }
-
-        .script-card-desc {
-            font-size: 13px; color: var(--c-text-secondary); line-height: 1.6;
-            margin-bottom: 14px; flex: 1;
+        .credit-role {
+            font-size: 12.5px; color: var(--c-accent-light); font-weight: 500;
         }
-
-        .script-card-meta {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-            margin-bottom: 14px;
+        .credit-desc {
+            font-size: 13px; color: var(--c-text-secondary); line-height: 1.55; margin-top: 2px;
         }
-        .script-tag {
-            font-size: 11px; font-weight: 500; padding: 2px 8px;
-            border-radius: 20px; border: 1px solid var(--c-border);
-            color: var(--c-text-muted); white-space: nowrap;
+        .credits-empty {
+            background: var(--c-bg-card); padding: 32px 28px;
+            border-radius: var(--r-lg); border: 1px dashed var(--c-border);
+            text-align: left;
         }
-        .script-tag.ps { color: var(--c-ps); border-color: rgba(49,168,255,0.25); }
-        .script-tag.ai { color: var(--c-ai); border-color: rgba(255,154,0,0.25); }
-        .script-tag.ppt { color: var(--c-ppt); border-color: rgba(208,68,35,0.25); }
-
-        .script-card-footer {
-            display: flex; align-items: center; justify-content: space-between;
-            padding-top: 14px; border-top: 1px solid var(--c-border-subtle);
+        .credits-empty p {
+            font-size: 14px; color: var(--c-text-muted); line-height: 1.7;
         }
-        .script-card-info {
-            font-size: 11.5px; color: var(--c-text-muted); line-height: 1.5;
-        }
-        .script-card-info span { display: block; }
-
-        .btn-download {
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 6px 14px; border-radius: var(--r-sm);
-            font-size: 12px; font-weight: 500; font-family: var(--font-body);
-            border: 1px solid var(--c-border); background: transparent;
-            color: var(--c-text-secondary); cursor: pointer;
-            transition: all var(--ease); text-decoration: none;
-        }
-        .btn-download:hover {
-            border-color: var(--c-accent); color: var(--c-accent-light);
-            background: var(--c-accent-glow);
-        }
-        .btn-download svg { width: 14px; height: 14px; }
-
-        /* Empty state */
-        .empty-state {
-            padding: 48px 20px; text-align: center;
-            color: var(--c-text-muted); font-size: 14px;
-        }
-
-        /* Submit CTA */
-        .submit-cta {
-            text-align: center; padding: 48px 20px;
-            background: var(--c-bg-card); border: 1px dashed var(--c-border);
-            border-radius: var(--r-lg); margin-top: 32px;
-        }
-        .submit-cta p {
-            font-size: 14px; color: var(--c-text-secondary); max-width: 500px; margin: 0 auto 20px;
-        }
-        .btn-submit-script {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 10px 24px; border-radius: var(--r-md);
-            font-size: 13.5px; font-weight: 500; font-family: var(--font-body);
-            border: 1px solid var(--c-accent); cursor: pointer;
-            background: transparent; color: var(--c-accent-light);
-            transition: all var(--ease); text-decoration: none;
-        }
-        .btn-submit-script:hover { background: var(--c-accent); color: #fff; }
-        .btn-submit-script svg { width: 16px; height: 16px; }
-
-        /* Feature Dreamer */
-        .dreamer-section { margin-top: 40px; margin-bottom: 0; }
-        .dreamer-section h2 {
-            font-family: var(--font-display);
-            font-size: clamp(28px, 3.5vw, 40px); font-weight: 500; margin-bottom: 8px;
-            color: var(--c-text);
-        }
-        .dreamer-section > p {
-            font-size: 14px; color: var(--c-text-secondary); margin-bottom: 24px;
-        }
-        .dreamer-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 16px;
-        }
-        .dreamer-card {
-            background: var(--c-bg-card); border: 1px solid var(--c-border);
-            border-radius: var(--r-md); padding: 20px 22px;
-            transition: border-color var(--ease), background var(--ease);
-        }
-        .dreamer-card:hover { border-color: #7c3aed44; background: var(--c-bg-card-hover); }
-        .dreamer-card-header {
-            display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
-        }
-        .dreamer-plugin-tag {
-            font-size: 11px; font-weight: 500; padding: 2px 8px;
-            border-radius: 20px; border: 1px solid #7c3aed44;
-            color: #a78bfa; white-space: nowrap;
-        }
-        .dreamer-card-title {
-            font-size: 15px; font-weight: 500; color: var(--c-text);
-        }
-        .dreamer-card-desc {
-            font-size: 13px; color: var(--c-text-secondary); line-height: 1.6;
-        }
-        .dreamer-card-footer {
-            display: flex; align-items: center; justify-content: space-between;
-            padding-top: 12px; margin-top: 14px; border-top: 1px solid var(--c-border-subtle);
-            font-size: 11.5px; color: var(--c-text-muted);
-        }
-        .dreamer-vote {
-            display: inline-flex; align-items: center; gap: 5px;
-            padding: 4px 12px; border-radius: var(--r-sm);
-            font-size: 12px; font-weight: 500; font-family: var(--font-body);
-            border: 1px solid var(--c-border); background: transparent;
-            color: var(--c-text-muted); cursor: pointer;
-            transition: all var(--ease);
-        }
-        .dreamer-vote:hover { border-color: #7c3aed; color: #a78bfa; background: rgba(124,58,237,0.08); }
-        .dreamer-vote.voted { border-color: #7c3aed; color: #a78bfa; background: rgba(124,58,237,0.08); }
-        .dreamer-vote svg { width: 14px; height: 14px; }
-
-        /* Script count */
-        .scripts-count {
-            font-size: 12px; color: var(--c-text-muted); margin-bottom: 16px;
+        .credits-empty a {
+            color: var(--c-accent-light); text-decoration: underline; text-underline-offset: 2px;
         }
 
         /* Footer */
@@ -365,17 +171,12 @@
             font-size: 13px; color: var(--c-text-secondary); line-height: 1.7;
         }
 
-        /* Responsive */
-        @media (max-width: 600px) {
-            .scripts-toolbar { gap: 8px; }
-            .search-box { max-width: 100%; }
-            .script-grid { grid-template-columns: 1fr; }
-            .script-card { padding: 20px; }
+        @media (max-width: 900px) {
+            .credits-grid { grid-template-columns: 1fr; }
         }
-
-        /* Animation */
-        @keyframes fu { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-        .page-content { animation: fu 0.7s ease backwards; }
+        @media (max-width: 480px) {
+            .credit-card { padding: 18px; }
+        }
     </style>
     <script>
     (function(){ if(localStorage.getItem('scisuite-lang')==='zh'){
@@ -385,121 +186,526 @@
 </head>
 <body>
 
-<!-- Nav -->
 <nav class="nav">
     <div class="nav-inner">
-    <a href="#" class="nav-brand">
-        <img src="../img/sparkript-logo-white.svg" alt="Sparkript">
-        <span>Sparkript</span>
+    <a href="../index.html" class="nav-brand">
+        <!-- Icon -->
+        <svg class="brand-logo" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50" y1="64" x2="50" y2="115" stroke="#e0e0e0" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="50,12 73,25 73,50 50,63 27,50 27,25" fill="none" stroke="#e0e0e0" stroke-width="3"/>
+            <ellipse cx="50" cy="37.5" rx="16" ry="7" stroke="#e0e0e0" stroke-width="1.8" fill="none" transform="rotate(-45 50 37.5)"/>
+            <ellipse cx="50" cy="37.5" rx="16" ry="7" stroke="#e0e0e0" stroke-width="1.8" fill="none" transform="rotate(45 50 37.5)"/>
+            <circle cx="50" cy="37.5" r="3.5" fill="#e0e0e0"/>
+            <circle cx="50" cy="12" r="4.5" fill="#f44"/>
+            <circle cx="73" cy="25" r="4.5" fill="#f44"/>
+            <circle cx="73" cy="50" r="4.5" fill="#f44"/>
+            <circle cx="27" cy="50" r="4.5" fill="#f44"/>
+            <circle cx="27" cy="25" r="4.5" fill="#f44"/>
+        </svg>
+        <!-- Text logo -->
+        <svg class="brand-text" viewBox="80 210 440 105" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#e0e0e0" d="M125.22,270.11c-5.6-1.67-11.07-2.96-16.2-5.35-8.62-4.03-13.52-10.69-13.58-20.24-.05-9.08,3.85-16.46,11.9-20.92,11.8-6.54,24.03-6.77,36.24-1.04,8.23,3.86,12.32,10.84,13.99,19.5.33,1.7-.26,2.54-1.99,2.75-3.17.39-6.35.74-9.48,1.38-1.93.39-2.56-.34-3.05-2.01-3.38-11.34-14.42-16.11-25.35-11.01-4.39,2.04-6.72,5.55-6.85,10.29-.13,4.4,2.53,7.07,6.29,8.93,4.12,2.04,8.57,3.04,12.94,4.26,5.22,1.46,10.47,2.8,15.41,5.11,8.94,4.19,13.82,11.17,13.83,21.04,0,9.82-4.1,17.52-12.91,22.48-11.08,6.24-33.75,6.21-44.76-3.99-5.03-4.66-7.57-10.4-8.75-16.94-.29-1.61.3-2.54,2.07-2.77,3.26-.43,6.5-1,9.75-1.52,1.5-.24,2.34.26,2.62,1.87,2.62,15.08,19.64,17.3,29.26,12.95,4.3-1.94,7.23-5.09,7.41-10.21.19-5.26-2.49-8.53-6.99-10.68-3.7-1.76-7.65-2.73-11.79-3.88Z"/>
+            <path fill="#e0e0e0" d="M276.43,219.83c10.24-2.18,19.89-1.47,28.85,3.83,7.17,4.25,10.79,10.84,12.04,18.93.23,1.52-.58,1.95-1.69,2.13-3.53.57-7.08,1.03-10.62,1.59-1.49.24-1.81-.74-2.13-1.8-3.61-11.67-13.71-16.37-24.78-11.59-4.64,2-7.39,5.56-7.44,10.5-.04,4.6,2.88,7.61,7.03,9.44,5.26,2.32,10.9,3.37,16.35,5.05,3.42,1.05,6.84,2.14,10.14,3.52,11.72,4.9,16.73,14.44,14.36,26.88-1.68,8.85-6.79,15.02-15.09,18.06-13.78,5.04-27.39,4.9-40-3.51-6.47-4.32-9.7-10.86-10.88-18.48-.26-1.66.11-2.53,1.93-2.77,3.26-.44,6.49-1.05,9.73-1.62,1.72-.3,2.47.2,2.95,2.09,3.56,14.01,21.45,19.75,32.78,10.62,5.43-4.38,5.36-12.62-.19-16.87-2.73-2.1-5.93-3.22-9.2-4.19-6.21-1.84-12.6-3.09-18.65-5.46-11.15-4.36-16.91-11.9-16.75-21.93.17-10.99,6.86-19.76,17.95-23.52,1.01-.34,2.05-.56,3.31-.91Z"/>
+            <path fill="#e0e0e0" d="M508.44,280.89c-1.53,1.14-3.12.92-4.65.92-11.43.02-22.86.01-34.28.01-1.14,0-2.28,0-3.36,0-1.1,6.89,4.65,14.41,11.7,15.51,6.89,1.07,12.76-.47,16.37-7.03.84-1.52,1.82-1.72,3.34-1.19,2.56.89,5.15,1.71,7.75,2.43,1.94.54,2.14,1.53,1.33,3.23-3.09,6.47-7.97,11.07-14.8,13.06-11.42,3.33-22.27,2.43-31.49-6.05-4.98-4.58-7.51-10.51-8.52-17.08-1.52-9.88-.6-19.42,5.6-27.65,7.25-9.64,17.32-12.74,28.86-10.68,11.2,1.99,18.09,9.04,21.07,19.95,1.28,4.7,1.89,9.48,1.08,14.58M484.92,258.1c-9.33-2.48-18.08,2.69-18.66,12.94h28.1c-.77-6.15-3.37-10.53-9.44-12.94Z"/>
+            <path fill="#e0e0e0" d="M333.37,303.7c-5.49-5.88-6.46-13.08-6.6-20.41-.19-10.84-.02-21.69-.09-32.53-.02-2.52.59-3.77,3.46-3.48,2.68.27,5.44.24,8.12-.03,2.57-.26,3.18.78,3.16,3.11-.08,10.36-.07,20.72-.05,31.08,0,1.83-.05,3.71.32,5.49,1.46,7.01,6.04,10.48,12.8,9.89,6.29-.55,11.36-5.75,11.53-12.52.26-10.64.14-21.3.18-31.95,0-.87.02-1.74.03-2.61.03-1.65.77-2.43,2.52-2.39,3.19.07,6.39.07,9.58-.05,1.77-.07,2.5.61,2.46,2.33-.04,1.84-.04,3.68-.04,5.52-.01,16.16-.02,32.33-.04,48.49,0,4.54-.06,4.56-4.49,4.57-1.94,0-3.89-.14-5.81.03-2.85.25-3.87-1.02-3.67-3.72.07-1.03.2-2.11-.54-3.56-5.34,6.96-12.52,9.22-20.79,8.36-4.54-.47-8.62-2.13-12.03-5.61Z"/>
+            <path fill="#e0e0e0" d="M168.47,292.33c-3.85-10.04-4.08-19.87.12-29.61,8.05-18.66,34.96-23.02,48.41-7.91,2.63,2.96,4.21,6.46,5.41,10.18.48,1.49,0,2.21-1.44,2.48-3.33.62-6.67,1.19-9.99,1.87-1.6.33-2.23-.44-2.79-1.78-3.11-7.54-6.4-9.71-14.1-9.41-5.92.23-10.39,3.84-12.52,10.39-2.17,6.69-1.91,13.37.69,19.89,2.2,5.53,7.49,8.98,13.15,8.85,6.29-.15,10.84-3.3,12.87-9.43.78-2.35,1.8-2.77,3.99-2.14,2.69.77,5.46,1.32,8.22,1.82,2.07.38,2.41,1.34,1.83,3.28-3.1,10.36-12.11,17.74-22.97,18.53-6.35.46-12.56-.03-18.37-3.07-5.86-3.06-9.78-7.8-12.52-13.92Z"/>
+            <path fill="#e0e0e0" d="M448.27,255.57c.15,2.43-.96,3.18-3,3.13-2.71-.07-5.42.02-8.13,0-1.58-.01-2.28.69-2.28,2.27.04,10.06-.02,20.13.13,30.19.05,3.6,2.06,5.38,5.69,5.68.77.06,1.55.05,2.32.01q5.32-.24,5.31,5.31c-.01,6.24-.23,6.49-6.46,6.66-2.22.06-4.46.08-6.68-.03-8.52-.39-14.1-6.16-14.52-14.68-.5-10.45-.28-20.9-.32-31.35-.02-4.05-.06-4.12-3.98-4.12-.68,0-1.36-.04-2.03.02-2.06.18-3.15-.61-2.94-2.8.05-.48,0-.97,0-1.45-.02-6.59-.02-6.68,6.45-7.03,2.38-.13,2.71-1.54,2.6-3.29-.21-3.39.05-6.77.16-10.15.06-1.7.51-2.69,2.29-3.07,3.12-.67,6.22-1.45,9.29-2.31,2.05-.57,2.66.34,2.66,2.15,0,4.55.1,9.1-.01,13.65-.06,2.27.75,3.14,3.04,3.01,2.7-.15,5.42.03,8.13-.07,1.63-.06,2.32.61,2.3,2.19-.03,1.94,0,3.87-.02,6.08Z"/>
+            <path fill="#e0e0e0" d="M230.61,277.81c0-9.4.07-18.5-.05-27.6-.03-2.46.88-3.3,3.21-3.17,2.7.15,5.43.29,8.13.15,2.51-.13,3.07.94,3.06,3.24-.08,16.27-.05,32.55-.06,48.82,0,2.13-.07,4.26.01,6.39.07,1.88-.76,2.61-2.59,2.57-2.9-.07-5.82-.12-8.72,0-2.29.09-3.03-.86-3.02-3.09.08-9.01.03-18.02.02-27.31Z"/>
+            <path fill="#e0e0e0" d="M405.34,255.73c0,15.68,0,31.07-.02,46.46-.01,6.74.6,5.95-6.14,6.01-1.94.02-3.87-.03-5.81,0-1.51.02-2.34-.51-2.33-2.18.04-19.16.04-38.33.07-57.49,0-.27.16-.53.38-1.21,4.03,0,8.17-.02,12.3,0,1.32,0,1.52.98,1.53,2.02.02,2.03.02,4.07.02,6.39Z"/>
+            <path fill="#f44" d="M405.36,222.46c2.73,3.64,3.08,7.31.8,11-2.34,3.8-5.91,5.08-10.25,4.37-3.51-.58-6.48-3.5-7.41-7.33-1.62-6.65,5.22-13.14,11.83-11.18,1.88.56,3.6,1.43,5.04,3.14Z"/>
+            <path fill="#f44" d="M242.58,236.89c-6.12,2.67-11.83.58-13.84-4.9-2-5.46.99-11.08,6.74-12.67,4.19-1.15,8.96,1.08,10.9,5.09,2.2,4.56.86,9.18-3.8,12.47Z"/>
+        </svg>
     </a>
     <ul class="nav-mid">
         <li><a href="../index.html" data-i18n="nav-home">Home</a></li>
+        <!-- <li><a href="../lvlab/home.html">Lv Lab</a></li> -->
         <li><a href="../guidemi/index.html">GuideMi</a></li>
         <li><a href="../westernbo/index.html">WesternBo</a></li>
         <li><a href="../imagexi/index.html">ImageXi</a></li>
         <li><a href="../charter/index.html">ChartEr</a></li>
         <li><a href="../scipanel/index.html">SciPanel</a></li>
-        <li><a href="../sparkript/index.html" class="active" data-i18n="nav-sparkript">Sparkript</a></li>
+        <li><a href="../sparkript/index.html" data-i18n="nav-sparkript">Sparkript</a></li>
         <li><a href="../install/index.html" data-i18n="nav-install">Install</a></li>
         <li><a href="../faqs/index.html" data-i18n="nav-faqs">FAQs</a></li>
-        <li><a href="../credits/index.html" data-i18n="nav-credits">Credits</a></li>
+        <li><a href="../credits/index.html" class="active" data-i18n="nav-credits">Credits</a></li>
         <li><a href="../index.html#download" data-i18n="nav-trynow">Try Now</a></li>
     </ul>
     </div>
 </nav>
 
-<!-- Page Content -->
 <main style="padding: 0 clamp(20px, 5vw, 48px);"><div class="page-content">
     <div class="page-header">
-        <h1 data-i18n="header-title">Sparkript</h1>
-        <p class="page-header-desc" data-i18n="header-desc">Every SciSuite plugin includes a <strong>Custom Scripts</strong> section with assignable button slots. You can add more slots, assign any Photoshop/Illustrator/PowerPoint script to a button, rename it, set a custom color and icon, and run it with a single click. This page collects scripts shared by the community — download one and assign it to your panel.</p>
+        <h1 data-i18n="header-title">Credits</h1>
     </div>
 
-    <!-- How it works -->
-    <div class="how-section">
-        <h2 data-i18n="how-title">How It Works</h2>
-        <div class="how-steps">
-            <div class="how-step">
-                <div class="how-step-num">1</div>
-                <h3 data-i18n="how-1-title">Pick a Slot</h3>
-                <p data-i18n="how-1-desc">Every plugin panel has a Custom Scripts section with 8 empty button slots ready to use. Need more? Click the "+" button at the bottom to add extra slots.</p>
+    <!-- Core Developers -->
+    <div class="credits-section">
+        <h2 class="credits-section-title"><span data-i18n="sec-core">Core Developers</span></h2>
+        <div class="credits-grid">
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#D4A528" stroke="#A67C10" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#D4A528" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A67C10" stroke-width="0.4"/><polygon points="0,-17 5,-11 4.5,3 -4.5,3 -5,-11" fill="#D4A528"/><line x1="0" y1="-14" x2="0" y2="1" stroke="var(--c-bg)" stroke-width="1"/><path d="M-9,3 Q0,7 9,3" fill="none" stroke="#D4A528" stroke-width="2.2" stroke-linecap="round"/><rect x="-1.8" y="5.5" width="3.6" height="6.5" rx="1" fill="#D4A528"/><line x1="-1.8" y1="7.5" x2="1.8" y2="7.5" stroke="var(--c-bg)" stroke-width="0.5"/><line x1="-1.8" y1="9.5" x2="1.8" y2="9.5" stroke="var(--c-bg)" stroke-width="0.5"/><circle cx="0" cy="14" r="2.2" fill="#D4A528"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Bo Lv</span>
+                    <span class="credit-role">Creator &amp; Lead Developer</span>
+                    <span class="credit-desc">Architecture, core plugin development, UI/UX design, and project maintenance.</span>
+                </div>
             </div>
-            <div class="how-step">
-                <div class="how-step-num">2</div>
-                <h3 data-i18n="how-2-title">Assign a Script</h3>
-                <p data-i18n="how-2-desc">Click a slot or right-click and choose "Assign Script..." to load a .jsx/.jsxbin script. Once assigned, the first few characters of the script name are automatically displayed on the button. You can also rename it, set a custom color, or replace the label with a 36×36 PNG/SVG icon.</p>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#D4A528" stroke="#A67C10" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#D4A528" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A67C10" stroke-width="0.4"/><polygon points="0,-18 8,-4 7,8 -7,8 -8,-4" fill="#D4A528"/><line x1="0" y1="-14" x2="0" y2="6" stroke="var(--c-bg)" stroke-width="1.2"/><circle cx="0" cy="-2" r="1.5" fill="var(--c-bg)"/><rect x="-7" y="10" width="14" height="3" rx="1" fill="#D4A528"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Xi Cheng</span>
+                    <span class="credit-role">UI/UX &amp; Testing</span>
+                    <span class="credit-desc">User interface design, user experience optimization, and quality assurance testing.</span>
+                </div>
             </div>
-            <div class="how-step">
-                <div class="how-step-num">3</div>
-                <h3 data-i18n="how-3-title">One-Click Run</h3>
-                <p data-i18n="how-3-desc">Click the button to run the script instantly. Right-click for options: reveal in Explorer, clear assignment, or remove the slot.</p>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="none" stroke="#D4A528" stroke-width="0.8" stroke-dasharray="3 2"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#D4A528" stroke-width="1.2" stroke-dasharray="3 2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A67C10" stroke-width="0.4" stroke-dasharray="2 2"/><text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700" fill="#D4A528" font-family="sans-serif">YN</text></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name" style="color: var(--c-text-muted);">Your Name</span>
+                    <span class="credit-role" style="color: var(--c-text-muted);">Your Role</span>
+                    <span class="credit-desc">Significant contributors will be credited as core developers. <a href="../contact/index.html" style="color:var(--c-accent-light);">Contact us</a> if you would like to contribute.</span>
+                </div>
             </div>
+            <!-- Add more core developers by copying the block above -->
         </div>
     </div>
 
-    <!-- Scripts -->
-    <div class="scripts-section">
-        <h2 data-i18n="scripts-title">Community Scripts</h2>
-        <p data-i18n="scripts-desc">Scripts shared by users. Download a .jsx file and assign it to a custom button slot in any SciSuite plugin panel.</p>
-
-        <!-- Toolbar -->
-        <div class="scripts-toolbar">
-            <div class="search-box">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" id="searchInput" placeholder="Search scripts..." data-i18n-placeholder="search-placeholder">
+    <!-- Contributors -->
+    <div class="credits-section">
+        <h2 class="credits-section-title"><span data-i18n="sec-contrib">Contributors</span></h2>
+        <div class="credits-grid">
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Pengfei Cai</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Identify the panel resize bug.</span>
+                </div>
             </div>
-            <div class="filter-pills" id="filterPills">
-                <button class="filter-pill active" data-filter="all" data-i18n="filter-all">All</button>
-                <button class="filter-pill ps" data-filter="ps">Ps</button>
-                <button class="filter-pill ai" data-filter="ai">Ai</button>
-
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Identify the incorrect minus sign character in label annotations.</span>
+                </div>
             </div>
-            <select class="sort-select" id="sortSelect">
-                <option value="updated" data-i18n="sort-updated">Recently Updated</option>
-                <option value="uploaded" data-i18n="sort-uploaded">Recently Uploaded</option>
-                <option value="name" data-i18n="sort-name">Name A–Z</option>
-            </select>
-        </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Weiwei Chen</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Spread the word on installing SciSuite plugins on macOS.</span>
+                </div>
+            </div>
+            <!--
+                Bug title ladder (one bug = one level):
+                1 bug  → Bug Hunter   (no wings, plain body, 1 arc star)
+                2 bugs → Bug Slayer   (closed wings / center line, 2 arc stars)
+                3 bugs → Bug Crusher  (1 pair open wings, center line, 3 arc stars)  [not yet used]
+                4 bugs → Bug Nemesis  (2 pairs open wings, center line, 4 arc stars) [not yet used]
 
-        <div class="scripts-count" id="scriptsCount"></div>
-        <div class="script-grid" id="scriptGrid"></div>
-        <div class="empty-state" id="emptyState" style="display:none;" data-i18n="empty-state">No scripts match your search.</div>
+                Bug Crusher SVG:
+                <svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="-11" cy="-1" rx="8" ry="4.5" fill="#E24B4A" opacity="0.4" transform="rotate(-20,-11,-1)"/><ellipse cx="11" cy="-1" rx="8" ry="4.5" fill="#E24B4A" opacity="0.4" transform="rotate(20,11,-1)"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="0" y1="-8" x2="0" y2="8" stroke="var(--c-bg)" stroke-width="1"/><path d="M-7.6,13.12L-6.85,15.22L-4.77,15.33L-6.38,16.64L-5.85,18.65L-7.6,17.52L-9.35,18.65L-8.82,16.64L-10.43,15.33L-8.35,15.22Z" fill="#E24B4A"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/><path d="M7.6,13.12L8.35,15.22L10.43,15.33L8.82,16.64L9.35,18.65L7.6,17.52L5.85,18.65L6.38,16.64L4.77,15.33L6.85,15.22Z" fill="#E24B4A"/></svg>
 
-        <!-- Feature Dreamer -->
-        <div class="dreamer-section">
-            <h2 data-i18n="dreamer-title">Feature Dreamer</h2>
-            <p data-i18n="dreamer-desc">Have a feature you wish existed? Here's what the community is dreaming about. Vote to help us prioritize.</p>
-            <div class="dreamer-grid" id="dreamerGrid">
-                <div class="dreamer-card">
-                    <div class="dreamer-card-header">
-                        <span class="dreamer-plugin-tag">GuideMi</span>
-                    </div>
-                    <div class="dreamer-card-title">Mirror Guides</div>
-                    <div class="dreamer-card-desc">Create mirrored guide lines — place a guide on one side and automatically generate its symmetrical counterpart on the opposite side, relative to the artboard center or a custom axis.</div>
-                    <div class="dreamer-card-footer">
-                        <span>Dec 31, 2026</span>
-                        <button class="dreamer-vote" onclick="this.classList.toggle('voted')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-                            <span>Vote</span>
-                        </button>
-                    </div>
+                Bug Nemesis SVG:
+                <svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="-11" cy="-6" rx="8" ry="4.5" fill="#E24B4A" opacity="0.4" transform="rotate(-20,-11,-6)"/><ellipse cx="11" cy="-6" rx="8" ry="4.5" fill="#E24B4A" opacity="0.4" transform="rotate(20,11,-6)"/><ellipse cx="-11" cy="4" rx="8" ry="4.5" fill="#E24B4A" opacity="0.4" transform="rotate(-20,-11,4)"/><ellipse cx="11" cy="4" rx="8" ry="4.5" fill="#E24B4A" opacity="0.4" transform="rotate(20,11,4)"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="0" y1="-8" x2="0" y2="8" stroke="var(--c-bg)" stroke-width="1"/><path d="M-9,12.39L-8.25,14.49L-6.17,14.6L-7.78,15.91L-7.25,17.92L-9,16.79L-10.75,17.92L-10.22,15.91L-11.83,14.6L-9.75,14.49Z" fill="#E24B4A"/><path d="M-3.12,14.53L-2.37,16.63L-0.29,16.74L-1.9,18.05L-1.37,20.06L-3.12,18.93L-4.87,20.06L-4.34,18.05L-5.95,16.74L-3.87,16.63Z" fill="#E24B4A"/><path d="M3.12,14.53L3.87,16.63L5.95,16.74L4.34,18.05L4.87,20.06L3.12,18.93L1.37,20.06L1.9,18.05L0.29,16.74L2.37,16.63Z" fill="#E24B4A"/><path d="M9,12.39L9.75,14.49L11.83,14.6L10.22,15.91L10.75,17.92L9,16.79L7.25,17.92L7.78,15.91L6.17,14.6L8.25,14.49Z" fill="#E24B4A"/></svg>
+            -->
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Weiwei Chen</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Identify paid users incorrectly seeing nag screen due to race condition on window focus.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="0" y1="-8" x2="0" y2="8" stroke="var(--c-bg)" stroke-width="1"/><path d="M-6.16,13.7L-5.41,15.8L-3.33,15.91L-4.94,17.22L-4.41,19.23L-6.16,18.1L-7.91,19.23L-7.38,17.22L-8.99,15.91L-6.91,15.8Z" fill="#E24B4A"/><path d="M6.16,13.7L6.91,15.8L8.99,15.91L7.38,17.22L7.91,19.23L6.16,18.1L4.41,19.23L4.94,17.22L3.33,15.91L5.41,15.8Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Weiwei Chen</span>
+                    <span class="credit-role">Bug Slayer</span>
+                    <span class="credit-desc">Fixed a bug where the nag screen could appear for activated users during use.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Discovered merge functions failing with "dimensions do not match" on documents with identical pixel sizes but different DPI settings.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested TIF export for merge functions in Illustrator WesternBo plugin.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Ruixue Chen</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Reported Illustrator crashing after plugin installation, traced to insufficient memory.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Guangyuan Miao</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins among lab colleagues.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested a scale panel feature that resizes layer groups while preserving text layer font sizes and relative positions.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested a stroke homogenizer to unify stroke widths across selected objects using fixed, median, mean, min, or max modes.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested a quick visibility toggle for layers (PS) and items (AI) to solo, hide, or show objects in one click.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Zheyan Qiao</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Discovered a bug related to plugin activation.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Zheyan Qiao</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on Xiaohongshu and WeChat.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Biao Yang</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Identified a duplicate extension ID between SciPanel's Illustrator and Photoshop versions.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="0" y1="-8" x2="0" y2="8" stroke="var(--c-bg)" stroke-width="1"/><path d="M-6.16,13.7L-5.41,15.8L-3.33,15.91L-4.94,17.22L-4.41,19.23L-6.16,18.1L-7.91,19.23L-7.38,17.22L-8.99,15.91L-6.91,15.8Z" fill="#E24B4A"/><path d="M6.16,13.7L6.91,15.8L8.99,15.91L7.38,17.22L7.91,19.23L6.16,18.1L4.41,19.23L4.94,17.22L3.33,15.91L5.41,15.8Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Biao Yang</span>
+                    <span class="credit-role">Bug Slayer</span>
+                    <span class="credit-desc">Found that parseInt zeroed out sub-1 pt values in the Illustrator version.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Zhongyuan Lv</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat and Xiaohongshu.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Jie Liu</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat and Xiaohongshu.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Huamei Cheng</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat and Xiaohongshu.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Xueqing Zhao</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat and Xiaohongshu.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Hu Zhang</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on Xiaohongshu.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Shuheng Wu</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on Xiaohongshu.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested batch invert functionality in WesternBo.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Suggested adding splice marker lines for western blot image assembly in WesternBo.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested symbol and arrow annotation tools in ImageXi.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Suggested adding image duplication detection functionality.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested dot blot annotation tools in WesternBo.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Ying Huang</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Tongran Liu</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Maoxin Zhu</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Lihua Cui</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Xiyue Deng</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Shengyu Tao</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Wangping Peng</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Helped locate a bug where charAttr reference became stale after setTextFont() call on AI 30.8+, causing "illegal text range" error in Add Text.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Shujuan Luo</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#85B7EB" stroke="#378ADD" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#85B7EB" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#378ADD" stroke-width="0.4"/><ellipse cx="-10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(-30,-10,0)"/><ellipse cx="10" cy="0" rx="8" ry="4.5" fill="#85B7EB" opacity="0.5" transform="rotate(30,10,0)"/><circle cx="0" cy="-6" r="4" fill="#EF9F27"/><line x1="-2" y1="-9" x2="-5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><line x1="2" y1="-9" x2="5" y2="-14" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/><circle cx="-5" cy="-14" r="1" fill="#EF9F27"/><circle cx="5" cy="-14" r="1" fill="#EF9F27"/><ellipse cx="0" cy="6" rx="6" ry="9" fill="#EF9F27"/><line x1="-6" y1="3" x2="6" y2="3" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-6" y1="7" x2="6" y2="7" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="-5" y1="11" x2="5" y2="11" stroke="var(--c-bg)" stroke-width="1.5"/><line x1="0" y1="15" x2="0" y2="19" stroke="#EF9F27" stroke-width="1" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous</span>
+                    <span class="credit-role">Buzz Maker</span>
+                    <span class="credit-desc">Promoted SciSuite plugins on WeChat.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Qing Long</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Helped identify a shape rotation bounding box bug in the PowerPoint plugin.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="0" y1="-8" x2="0" y2="8" stroke="var(--c-bg)" stroke-width="1"/><path d="M-6.16,13.7L-5.41,15.8L-3.33,15.91L-4.94,17.22L-4.41,19.23L-6.16,18.1L-7.91,19.23L-7.38,17.22L-8.99,15.91L-6.91,15.8Z" fill="#E24B4A"/><path d="M6.16,13.7L6.91,15.8L8.99,15.91L7.38,17.22L7.91,19.23L6.16,18.1L4.41,19.23L4.94,17.22L3.33,15.91L5.41,15.8Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Qing Long</span>
+                    <span class="credit-role">Bug Slayer</span>
+                    <span class="credit-desc">Discovered Symbol Marker icon misalignment on Windows 11.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested an image title feature for the PowerPoint version of ImageXi.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested an image splitting feature for the PowerPoint version of ImageXi.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#E24B4A" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#A32D2D" stroke-width="0.4"/><ellipse cx="0" cy="0" rx="7" ry="9" fill="#E24B4A"/><circle cx="0" cy="-10" r="3.5" fill="#E24B4A"/><line x1="-2" y1="-13" x2="-6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="2" y1="-13" x2="6" y2="-17" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="-4" x2="-12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="-4" x2="12" y2="-7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-7" y1="0" x2="-12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="7" y1="0" x2="12" y2="0" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="-6.5" y1="4" x2="-12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><line x1="6.5" y1="4" x2="12" y2="7" stroke="#E24B4A" stroke-width="1.2" stroke-linecap="round"/><path d="M0,14.8L0.75,16.9L2.83,17.01L1.22,18.32L1.75,20.33L0,19.2L-1.75,20.33L-1.22,18.32L-2.83,17.01L-0.75,16.9Z" fill="#E24B4A"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Chengya Song</span>
+                    <span class="credit-role">Bug Hunter</span>
+                    <span class="credit-desc">Discovered Shape.Duplicate() silent offset causing crop misalignment.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#EF9F27" stroke="#C47A0E" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#EF9F27" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#C47A0E" stroke-width="0.4"/><path d="M0,-18 C-2,-12 -8,-8 -8,-2 C-8,5 -4,9 0,11 C4,9 8,5 8,-2 C8,-8 2,-12 0,-18Z" fill="#EF9F27" opacity="0.9"/><path d="M0,-10 C-1,-6 -4,-3 -4,1 C-4,4.5 -2,7 0,8.5 C2,7 4,4.5 4,1 C4,-3 1,-6 0,-10Z" fill="#F7C948"/><path d="M0,-4 C-0.5,-2 -2,0 -2,2 C-2,3.8 -1,5 0,5.5 C1,5 2,3.8 2,2 C2,0 0.5,-2 0,-4Z" fill="var(--c-bg)"/><circle cx="-5" cy="-14" r="1.2" fill="#F7C948" opacity="0.8"/><circle cx="6" cy="-12" r="0.9" fill="#F7C948" opacity="0.6"/><circle cx="-3" cy="-16" r="0.7" fill="#EF9F27" opacity="0.5"/><circle cx="4" cy="-16" r="0.8" fill="#EF9F27" opacity="0.7"/><text x="0" y="18.5" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#EF9F27">&lt; /&gt;</text></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Script Sparker</span>
+                    <span class="credit-desc">Contributed 6 text-baseline scripts for Illustrator.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested guide locking for the PowerPoint version of GuideMi.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Suggested a click-to-count Cell Counter feature.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Requested shape and text attribute copy-paste for SciPanel PPT.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Suggested a zoom-to-area/selection feature.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#EF9F27" stroke="#C47A0E" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#EF9F27" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#C47A0E" stroke-width="0.4"/><path d="M0,-18 C-2,-12 -8,-8 -8,-2 C-8,5 -4,9 0,11 C4,9 8,5 8,-2 C8,-8 2,-12 0,-18Z" fill="#EF9F27" opacity="0.9"/><path d="M0,-10 C-1,-6 -4,-3 -4,1 C-4,4.5 -2,7 0,8.5 C2,7 4,4.5 4,1 C4,-3 1,-6 0,-10Z" fill="#F7C948"/><path d="M0,-4 C-0.5,-2 -2,0 -2,2 C-2,3.8 -1,5 0,5.5 C1,5 2,3.8 2,2 C2,0 0.5,-2 0,-4Z" fill="var(--c-bg)"/><circle cx="-5" cy="-14" r="1.2" fill="#F7C948" opacity="0.8"/><circle cx="6" cy="-12" r="0.9" fill="#F7C948" opacity="0.6"/><circle cx="-3" cy="-16" r="0.7" fill="#EF9F27" opacity="0.5"/><circle cx="4" cy="-16" r="0.8" fill="#EF9F27" opacity="0.7"/><text x="0" y="18.5" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#EF9F27">&lt; /&gt;</text></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Script Sparker</span>
+                    <span class="credit-desc">Contributed 6 text-baseline scripts for Photoshop.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#7F77DD" stroke="#534AB7" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#7F77DD" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#534AB7" stroke-width="0.4"/><circle cx="0" cy="-4" r="10" fill="none" stroke="#7F77DD" stroke-width="2"/><line x1="0" y1="-9" x2="0" y2="-1" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-5" y1="-5" x2="5" y2="-5" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-4" y1="8" x2="4" y2="8" stroke="#7F77DD" stroke-width="2" stroke-linecap="round"/><line x1="-3" y1="11" x2="3" y2="11" stroke="#7F77DD" stroke-width="1.8" stroke-linecap="round"/><line x1="-2" y1="14" x2="2" y2="14" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Feature Dreamer</span>
+                    <span class="credit-desc">Suggested a mirror guides feature for GuideMi.</span>
+                </div>
+            </div>
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#2DD4BF" stroke="#14997A" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#2DD4BF" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#14997A" stroke-width="0.4"/><circle cx="0" cy="0" r="14" fill="none" stroke="#2DD4BF" stroke-width="1" opacity="0.4"/><circle cx="0" cy="0" r="10" fill="none" stroke="#2DD4BF" stroke-width="0.6" opacity="0.25"/><polygon points="0,-16 3,0 0,16 -3,0" fill="#2DD4BF" opacity="0.9"/><polygon points="0,-16 3,0 0,0 -3,0" fill="#5EEAD4"/><polygon points="0,16 3,0 0,0 -3,0" fill="#14997A"/><circle cx="0" cy="0" r="2.5" fill="var(--c-bg)" stroke="#2DD4BF" stroke-width="1"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Anonymous User</span>
+                    <span class="credit-role">Path Finder</span>
+                    <span class="credit-desc">Suggested translating the SGLY section in GuideMi as "像你一样的线".</span>
                 </div>
             </div>
         </div>
-
-        <!-- Submit CTA -->
-        <div class="submit-cta">
-            <div style="margin-bottom: 16px;"><img src="../img/sparkript-logo-white.svg" alt="Sparkript" style="width: 48px; height: auto;"></div>
-            <p data-i18n="coming-desc">Have an original Photoshop, Illustrator, or PowerPoint script you wrote yourself? Submit it and help fellow researchers! Every contributor will be credited on our <a href="../credits/index.html" style="color:var(--c-accent-light);">Credits</a> page, and we will periodically select the most popular original scripts and reward their authors with a $100 cash prize or a SciSuite discount code.</p>
-            <a href="../contact/index.html" class="btn-submit-script">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="22" y1="2" x2="11" y2="13"/>
-                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                </svg>
-                <span data-i18n="coming-btn">Submit a Script</span>
-            </a>
+        <div class="credits-empty" style="margin-top: 12px;">
+            <p><span data-i18n="contrib-cta">This could be you! We welcome contributions of all kinds — feature ideas, bug reports, translations, or code.</span><br><span data-i18n="contrib-cta-link">Get in touch via <a href="../contact/index.html" style="color:var(--c-accent-light);">Contact</a> to get started.</span><br><span data-i18n="contrib-cta-paper">We are planning to publish a paper about SciSuite, and all named contributors will be co-authors.</span></p>
         </div>
     </div>
+
+    <!-- Sponsors -->
+    <div class="credits-section">
+        <h2 class="credits-section-title"><span data-i18n="sec-sponsors">Sponsors</span></h2>
+        <div class="credits-empty">
+            <p data-i18n="sponsors-desc">SciSuite is priced affordably because we understand researchers are often on tight budgets — and the unlimited free trial means many users never pay at all. As a result, revenue alone doesn't cover the ongoing costs of development, testing, and maintenance.</p>
+            <p style="margin-top: 14px;" data-i18n="sponsors-offer">We also offer product integration as a sponsorship benefit. For example, WesternBo's Molecular Weight Marker feature includes built-in ladder presets — sponsoring companies can have their ladder products added as default options, putting them in front of researchers worldwide every time a blot is annotated. If your company is interested in this kind of targeted, workflow-embedded visibility, <a href="../contact/index.html" style="color:var(--c-accent-light);">let's talk</a>.</p>
+        </div>
+        <!-- When you have sponsors, replace the empty block above with:
+        <div class="credits-grid">
+            <div class="credit-card">
+                <div class="credit-avatar"><svg viewBox="-32 -32 64 64"><path d="M0.00,-30.00L7.42,-22.83L17.63,-24.27L19.42,-14.11L28.53,-9.27L24.00,0.00L28.53,9.27L19.42,14.11L17.63,24.27L7.42,22.83L0.00,30.00L-7.42,22.83L-17.63,24.27L-19.42,14.11L-28.53,9.27L-24.00,0.00L-28.53,-9.27L-19.42,-14.11L-17.63,-24.27L-7.42,-22.83Z" fill="#5A9922" stroke="#3B6D11" stroke-width="0.8"/><circle cx="0" cy="0" r="25" fill="var(--c-bg)" stroke="#5A9922" stroke-width="1.2"/><circle cx="0" cy="0" r="23" fill="none" stroke="#3B6D11" stroke-width="0.4"/><path d="M0,-17L15,0L0,17L-15,0Z" fill="none" stroke="#5A9922" stroke-width="2"/><path d="M0,-17L-6,0L0,17L6,0Z" fill="none" stroke="#5A9922" stroke-width="1" opacity="0.6"/><line x1="-15" y1="0" x2="15" y2="0" stroke="#5A9922" stroke-width="1" opacity="0.6"/></svg></div>
+                <div class="credit-info">
+                    <span class="credit-name">Organization Name</span>
+                    <span class="credit-role">Sponsor</span>
+                    <span class="credit-desc">Brief description.</span>
+                </div>
+            </div>
+        </div>
+        -->
+    </div>
+
 </div></main>
 
 <!-- Footer -->
@@ -525,160 +731,16 @@
 </footer>
 
 <script>
-/* ---- Script rendering engine ---- */
-(function(){
-    var SCRIPTS = [];
-    var currentFilter = 'all';
-    var currentSearch = '';
-    var currentSort = 'updated';
-    var isZh = localStorage.getItem('scisuite-lang') === 'zh';
-
-    var PLATFORM_LABELS = { ps: 'Photoshop', ai: 'Illustrator', ppt: 'PowerPoint' };
-    var DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-
-    function formatDate(dateStr) {
-        if (!dateStr) return '';
-        var parts = dateStr.split('-');
-        if (parts.length !== 3) return dateStr;
-        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-        var monthsZh = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
-        var m = parseInt(parts[1], 10) - 1;
-        if (isZh) return parts[0] + '年' + monthsZh[m] + parseInt(parts[2],10) + '日';
-        return months[m] + ' ' + parseInt(parts[2], 10) + ', ' + parts[0];
-    }
-
-    function renderCard(s) {
-        var primaryPlatform = s.platforms[0] || 'ai';
-        var tags = '';
-        for (var i = 0; i < s.platforms.length; i++) {
-            tags += '<span class="script-tag ' + s.platforms[i] + '">' + PLATFORM_LABELS[s.platforms[i]] + '</span>';
-        }
-
-        var desc = (isZh && s.desc_zh) ? s.desc_zh : s.desc;
-        var authorLabel = isZh ? '作者' : 'By';
-        var uploadedLabel = isZh ? '上传' : 'Uploaded';
-        var updatedLabel = isZh ? '更新' : 'Updated';
-        var downloadLabel = isZh ? '下载' : 'Download';
-
-        return '<div class="script-card" data-platforms="' + s.platforms.join(',') + '">'
-            + '<div class="script-card-head">'
-            + '<div class="script-card-title">' + s.name + '</div>'
-            + '</div>'
-            + '<div class="script-card-desc">' + desc + '</div>'
-            + '<div class="script-card-meta">' + tags + '<span class="script-tag">v' + (s.version || '1.0') + '</span></div>'
-            + '<div class="script-card-footer">'
-            + '<div class="script-card-info">'
-            + '<span>' + authorLabel + ': ' + (s.author || 'Anonymous User') + '</span>'
-            + '<span>' + uploadedLabel + ': ' + formatDate(s.uploaded) + '</span>'
-            + (s.updated !== s.uploaded ? '<span>' + updatedLabel + ': ' + formatDate(s.updated) + '</span>' : '')
-            + '</div>'
-            + '<a href="' + s.file + '" download class="btn-download">' + DOWNLOAD_ICON + ' ' + downloadLabel + '</a>'
-            + '</div>'
-            + '</div>';
-    }
-
-    function filterAndRender() {
-        var grid = document.getElementById('scriptGrid');
-        var empty = document.getElementById('emptyState');
-        var countEl = document.getElementById('scriptsCount');
-        var query = currentSearch.toLowerCase();
-
-        var filtered = [];
-        for (var i = 0; i < SCRIPTS.length; i++) {
-            var s = SCRIPTS[i];
-            // Platform filter
-            if (currentFilter !== 'all' && s.platforms.indexOf(currentFilter) === -1) continue;
-            // Search filter
-            if (query) {
-                var haystack = (s.name + ' ' + s.desc + ' ' + (s.desc_zh || '') + ' ' + (s.author || '')).toLowerCase();
-                if (haystack.indexOf(query) === -1) continue;
-            }
-            filtered.push(s);
-        }
-
-        // Sort
-        filtered.sort(function(a, b) {
-            if (currentSort === 'name') return a.name.localeCompare(b.name);
-            if (currentSort === 'uploaded') return (b.uploaded || '').localeCompare(a.uploaded || '');
-            return (b.updated || '').localeCompare(a.updated || '');
-        });
-
-        var html = '';
-        for (var j = 0; j < filtered.length; j++) {
-            html += renderCard(filtered[j]);
-        }
-
-        grid.innerHTML = html;
-
-        if (filtered.length === 0) {
-            empty.style.display = 'block';
-            grid.style.display = 'none';
-        } else {
-            empty.style.display = 'none';
-            grid.style.display = '';
-        }
-
-        var total = SCRIPTS.length;
-        var shown = filtered.length;
-        if (isZh) {
-            countEl.textContent = '共 ' + total + ' 个脚本' + (shown < total ? '，显示 ' + shown + ' 个' : '');
-        } else {
-            countEl.textContent = total + ' scripts' + (shown < total ? ' · showing ' + shown : '');
-        }
-    }
-
-    // Event listeners
-    document.getElementById('searchInput').addEventListener('input', function() {
-        currentSearch = this.value;
-        filterAndRender();
-    });
-
-    document.getElementById('filterPills').addEventListener('click', function(e) {
-        var btn = e.target.closest('.filter-pill');
-        if (!btn) return;
-        var pills = this.querySelectorAll('.filter-pill');
-        for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
-        btn.classList.add('active');
-        currentFilter = btn.getAttribute('data-filter');
-        filterAndRender();
-    });
-
-    document.getElementById('sortSelect').addEventListener('change', function() {
-        currentSort = this.value;
-        filterAndRender();
-    });
-
-    // Load data
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'scripts.json?v=' + Date.now(), true);
-    xhr.onload = function() {
-        if (xhr.status === 200) {
-            try {
-                SCRIPTS = JSON.parse(xhr.responseText);
-            } catch(e) {
-                SCRIPTS = [];
-            }
-            filterAndRender();
-        }
-    };
-    xhr.onerror = function() {
-        // Fallback: try inline
-        filterAndRender();
-    };
-    xhr.send();
-})();
-</script>
-
-<!-- Footer panels -->
-<script>
 document.querySelectorAll('a[data-panel]').forEach(function(a){
     a.addEventListener('click', function(){
         var id = 'panel-' + this.getAttribute('data-panel');
         var panel = document.getElementById(id);
         var isOpen = panel.classList.contains('open');
         var clickedFromFooter = this.closest('.footer-links');
+        // Close all panels and deactivate footer links
         document.querySelectorAll('.footer-panel').forEach(function(p){ p.classList.remove('open'); });
         document.querySelectorAll('.footer-links a').forEach(function(l){ l.classList.remove('active'); });
+        // Only toggle closed if clicked from the same footer link; otherwise always open
         if (!isOpen || !clickedFromFooter) {
             panel.classList.add('open');
             if (clickedFromFooter) this.classList.add('active');
@@ -706,6 +768,6 @@ document.querySelectorAll('a[data-panel]').forEach(function(a){
         .catch(function(){});
 })();
 </script>
-<script src="../lang/i18n.js" data-json="../lang/sparkript-zh.json"></script>
+<script src="../lang/i18n.js" data-json="../lang/credits-zh.json"></script>
 </body>
 </html>

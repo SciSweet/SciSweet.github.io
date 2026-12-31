@@ -32,8 +32,6 @@
     "sort-uploaded": "最近上传",
     "sort-name": "名称 A–Z",
     "empty-state": "没有匹配的脚本。",
-    "dreamer-title": "功能许愿",
-    "dreamer-desc": "有什么想要的功能？这里是社区的愿望清单，投票帮助我们确定优先级。",
     "coming-desc": "如果你有自己编写的原创 Photoshop、Illustrator 或 PowerPoint 脚本，欢迎提交，帮助更多科研同行！每位贡献者都将被列入我们的<a href='../credits/index.html' style='color:var(--c-accent-light);'>致谢</a>页面，我们还将定期评选最受欢迎的原创脚本，并为作者提供 $100 现金奖励或 SciSuite 折扣码。",
     "coming-btn": "提交脚本"
 }
