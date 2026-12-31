@@ -6,7 +6,7 @@
   Usage: Select 1+ text layers with horizontal guides present, then run.
 
   @version 1.0.0
-  @author Bo Lv
+  @author Anonymous User
 */
 
 #target photoshop

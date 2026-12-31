@@ -6,7 +6,7 @@
   Usage: Select exactly 2 text layers, then run the script.
 
   @version 1.0.0
-  @author Bo Lv
+  @author Anonymous User
 */
 
 #target photoshop

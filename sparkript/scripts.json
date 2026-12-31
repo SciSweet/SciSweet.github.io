@@ -8,8 +8,8 @@
         "author": "Anonymous User",
         "file": "scripts/AlignTextBaseline.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-30",
+        "updated": "2026-12-30"
     },
     {
         "id": "distribute-text-baseline",
@@ -20,8 +20,8 @@
         "author": "Anonymous User",
         "file": "scripts/DistributeTextBaseline.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-30",
+        "updated": "2026-12-30"
     },
     {
         "id": "swap-text-baseline",
@@ -32,8 +32,8 @@
         "author": "Anonymous User",
         "file": "scripts/SwapTextBaseline.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-30",
+        "updated": "2026-12-30"
     },
     {
         "id": "measure-baseline-gap",
@@ -44,8 +44,8 @@
         "author": "Anonymous User",
         "file": "scripts/MeasureBaselineGap.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-30",
+        "updated": "2026-12-30"
     },
     {
         "id": "create-guide-at-baseline",
@@ -56,8 +56,8 @@
         "author": "Anonymous User",
         "file": "scripts/CreateGuideAtBaseline.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-30",
+        "updated": "2026-12-30"
     },
     {
         "id": "snap-baseline-to-guide",
@@ -68,8 +68,8 @@
         "author": "Anonymous User",
         "file": "scripts/SnapBaselineToGuide.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-30",
+        "updated": "2026-12-30"
     },
     {
         "id": "align-text-baseline-ps",
@@ -80,8 +80,8 @@
         "author": "Anonymous User",
         "file": "scripts/AlignTextBaseline_PS.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-31",
+        "updated": "2026-12-31"
     },
     {
         "id": "distribute-text-baseline-ps",
@@ -92,8 +92,8 @@
         "author": "Anonymous User",
         "file": "scripts/DistributeTextBaseline_PS.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-31",
+        "updated": "2026-12-31"
     },
     {
         "id": "swap-text-baseline-ps",
@@ -104,8 +104,8 @@
         "author": "Anonymous User",
         "file": "scripts/SwapTextBaseline_PS.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-31",
+        "updated": "2026-12-31"
     },
     {
         "id": "measure-baseline-gap-ps",
@@ -116,8 +116,8 @@
         "author": "Anonymous User",
         "file": "scripts/MeasureBaselineGap_PS.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-31",
+        "updated": "2026-12-31"
     },
     {
         "id": "snap-baseline-to-guide-ps",
@@ -128,8 +128,8 @@
         "author": "Anonymous User",
         "file": "scripts/SnapBaselineToGuide_PS.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-31",
+        "updated": "2026-12-31"
     },
     {
         "id": "create-guide-at-baseline-ps",
@@ -140,7 +140,7 @@
         "author": "Anonymous User",
         "file": "scripts/CreateGuideAtBaseline_PS.jsx",
         "version": "1.0.0",
-        "uploaded": "2025-06-20",
-        "updated": "2025-06-20"
+        "uploaded": "2026-12-31",
+        "updated": "2026-12-31"
     }
 ]

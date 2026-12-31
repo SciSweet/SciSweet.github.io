@@ -9,7 +9,7 @@
   Usage: Select 1+ text frames with horizontal guides present, then run.
 
   @version 1.0.0
-  @author Bo Lv
+  @author Anonymous User
 */
 
 //@target illustrator
