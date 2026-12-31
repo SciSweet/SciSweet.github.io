@@ -70,5 +70,77 @@
         "version": "1.0.0",
         "uploaded": "2025-06-20",
         "updated": "2025-06-20"
+    },
+    {
+        "id": "align-text-baseline-ps",
+        "name": "AlignTextBaseline_PS",
+        "desc": "Align selected text layers vertically by their first-line baseline. The first layer (by position) acts as the anchor.",
+        "desc_zh": "按首行基线垂直对齐多个文本图层。位置排序后的第一个文本图层作为锚点。",
+        "platforms": ["ps"],
+        "author": "Anonymous User",
+        "file": "scripts/AlignTextBaseline_PS.jsx",
+        "version": "1.0.0",
+        "uploaded": "2025-06-20",
+        "updated": "2025-06-20"
+    },
+    {
+        "id": "distribute-text-baseline-ps",
+        "name": "DistributeTextBaseline_PS",
+        "desc": "Distribute text layers by baseline with fixed spacing or even distribution. Includes a dialog with live preview and arrow-key stepping.",
+        "desc_zh": "按基线以固定间距或均匀分布文本图层。包含对话框，支持实时预览和方向键微调。",
+        "platforms": ["ps"],
+        "author": "Anonymous User",
+        "file": "scripts/DistributeTextBaseline_PS.jsx",
+        "version": "1.0.0",
+        "uploaded": "2025-06-20",
+        "updated": "2025-06-20"
+    },
+    {
+        "id": "swap-text-baseline-ps",
+        "name": "SwapTextBaseline_PS",
+        "desc": "Swap the positions of exactly 2 text layers. Vertical axis uses baseline; horizontal axis lets you choose Left / Center / Right anchor.",
+        "desc_zh": "交换两个文本图层的位置。纵轴以基线为锚点，横轴可选择左/中/右对齐方式。",
+        "platforms": ["ps"],
+        "author": "Anonymous User",
+        "file": "scripts/SwapTextBaseline_PS.jsx",
+        "version": "1.0.0",
+        "uploaded": "2025-06-20",
+        "updated": "2025-06-20"
+    },
+    {
+        "id": "measure-baseline-gap-ps",
+        "name": "MeasureBaselineGap_PS",
+        "desc": "Measure the vertical distance (in pixels) between the first-line baselines of exactly 2 selected text layers.",
+        "desc_zh": "测量两个选中文本图层首行基线之间的垂直距离（单位：px）。",
+        "platforms": ["ps"],
+        "author": "Anonymous User",
+        "file": "scripts/MeasureBaselineGap_PS.jsx",
+        "version": "1.0.0",
+        "uploaded": "2025-06-20",
+        "updated": "2025-06-20"
+    },
+    {
+        "id": "snap-baseline-to-guide-ps",
+        "name": "SnapBaselineToGuide_PS",
+        "desc": "Snap each selected text layer to the nearest horizontal guide by its first-line baseline. Each layer independently finds its closest guide.",
+        "desc_zh": "将选中的文本图层按首行基线吸附到最近的水平参考线。每个图层独立寻找最近的参考线。",
+        "platforms": ["ps"],
+        "author": "Anonymous User",
+        "file": "scripts/SnapBaselineToGuide_PS.jsx",
+        "version": "1.0.0",
+        "uploaded": "2025-06-20",
+        "updated": "2025-06-20"
+    },
+    {
+        "id": "create-guide-at-baseline-ps",
+        "name": "CreateGuideAtBaseline_PS",
+        "desc": "Create horizontal guides at the first-line baseline position of each selected text layer. Duplicate baselines are automatically merged.",
+        "desc_zh": "在每个选中文本图层的首行基线位置创建水平参考线。重复的基线位置会自动合并。",
+        "platforms": ["ps"],
+        "author": "Anonymous User",
+        "file": "scripts/CreateGuideAtBaseline_PS.jsx",
+        "version": "1.0.0",
+        "uploaded": "2025-06-20",
+        "updated": "2025-06-20"
     }
 ]
